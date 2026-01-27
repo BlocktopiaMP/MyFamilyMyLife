@@ -1,0 +1,61 @@
+# English Translation
+messages:
+  # General commands
+  command_family_usage: "§eUsage: /familia create <name>, /familia list <name>"
+  command_family_create_usage: "§cUsage: /familia create <FamilyName>"
+  
+  # Family
+  family_already_exists: "§cThis family already exists!"
+  family_created: "§aFamily {0} created successfully!"
+  family_not_found: "§cFamily {0} not found!"
+  family_list_header: "§d--- Members of Family {0} ---"
+  family_list_item: "§e{0}: §a{1} members"
+  not_in_family: "§cYou are not in any family!"
+  
+  # Marriage
+  marry_usage: "§cUsage: /marry <player>"
+  marry_request_sent: "§aYou sent a marriage request to §e{0}§a!"
+  marry_request_received: "§e{0}§a proposed to you! Type §e/accept§a to accept!"
+  marry_already_married: "§cYou are already married!"
+  marry_target_married: "§cThis player is already married!"
+  marry_player_not_found: "§cPlayer not found!"
+  marry_success: "§a§l{0}§r§a married §l{1}§r§a! Congratulations! 💍"
+  
+  # Divorce
+  divorce_not_married: "§cYou are not married!"
+  divorce_success: "§cYou divorced {0}."
+  divorce_partner_notification: "§c{0} divorced you."
+  
+  # Adoption
+  adopt_usage: "§cUsage: /adopt <player>"
+  adopt_request_sent: "§aYou sent an adoption request to §e{0}§a!"
+  adopt_request_received: "§e{0}§a wants to adopt you! Type §e/accept§a to join the family!"
+  adopt_already_has_parent: "§cThis player already has parents!"
+  
+  # Kiss
+  kiss_usage: "§cUsage: /kiss <player>"
+  kiss_request_sent: "§aYou sent a kiss request to §e{0}§a!"
+  kiss_request_received: "§e{0}§a wants to kiss you! Type §e/accept§a to accept!"
+  
+  # Accept requests
+  accept_no_requests: "§cYou have no pending requests!"
+  accept_usage: "§eYou have {0} pending request(s)!"
+  accept_usage_pending: "§cType §e/accept <name>§c to accept a specific request"
+  
+  # Family tree
+  tree_header: "§5§l--- Family Tree ---"
+  tree_partner: "§5Partner: §d{0}"
+  tree_parents_header: "§5Parents:"
+  tree_parents_empty: "§5Parents: §dNone registered."
+  tree_children_header: "§5Children:"
+  tree_children_empty: "§5Children: §dNone registered."
+  tree_member: "§7- {0}"
+  
+  # Language
+  language_set: "§aLanguage changed to §eEnglish§a!"
+  language_usage: "§cUsage: /lang <pt|en|es>"
+  language_invalid: "§cInvalid language! Use: pt (Portuguese), en (English), es (Spanish)"
+  
+  # General errors
+  player_only: "§cThis command can only be used by players!"
+  no_permission: "§cYou do not have permission to use this command!"

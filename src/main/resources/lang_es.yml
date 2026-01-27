@@ -1,0 +1,61 @@
+# Traducción al Español
+messages:
+  # Comandos generales
+  command_family_usage: "§eUso: /familia crear <nombre>, /familia listar <nombre>"
+  command_family_create_usage: "§cUso: /familia crear <NombreFamilia>"
+  
+  # Familia
+  family_already_exists: "§c¡Esta familia ya existe!"
+  family_created: "§a¡Familia {0} creada exitosamente!"
+  family_not_found: "§c¡Familia {0} no encontrada!"
+  family_list_header: "§d--- Miembros de la Familia {0} ---"
+  family_list_item: "§e{0}: §a{1} miembros"
+  not_in_family: "§c¡No perteneces a ninguna familia!"
+  
+  # Matrimonio
+  marry_usage: "§cUso: /casar <jugador>"
+  marry_request_sent: "§a¡Enviaste una propuesta de matrimonio a §e{0}§a!"
+  marry_request_received: "§e{0}§a ¡te propone matrimonio! ¡Escribe §e/aceptar§a para aceptar!"
+  marry_already_married: "§c¡Ya estás casado!"
+  marry_target_married: "§c¡Este jugador ya está casado!"
+  marry_player_not_found: "§c¡Jugador no encontrado!"
+  marry_success: "§a§l{0}§r§a se casó con §l{1}§r§a! ¡Felicidades! 💍"
+  
+  # Divorcio
+  divorce_not_married: "§c¡No estás casado!"
+  divorce_success: "§cTe divorciaste de {0}."
+  divorce_partner_notification: "§c{0} se divorció de ti."
+  
+  # Adopción
+  adopt_usage: "§cUso: /adoptar <jugador>"
+  adopt_request_sent: "§a¡Enviaste una solicitud de adopción a §e{0}§a!"
+  adopt_request_received: "§e{0}§a ¡quiere adoptarte! ¡Escribe §e/aceptar§a para entrar en la familia!"
+  adopt_already_has_parent: "§c¡Este jugador ya tiene padres!"
+  
+  # Beso
+  kiss_usage: "§cUso: /besar <jugador>"
+  kiss_request_sent: "§a¡Enviaste una solicitud de beso a §e{0}§a!"
+  kiss_request_received: "§e{0}§a ¡quiere besarte! ¡Escribe §e/aceptar§a para aceptar!"
+  
+  # Aceptar solicitudes
+  accept_no_requests: "§c¡No tienes solicitudes pendientes!"
+  accept_usage: "§e¡Tienes {0} solicitud(es) pendiente(s)!"
+  accept_usage_pending: "§cEscribe §e/aceptar <nombre>§c para aceptar una solicitud específica"
+  
+  # Árbol genealógico
+  tree_header: "§5§l--- Árbol Genealógico ---"
+  tree_partner: "§5Pareja: §d{0}"
+  tree_parents_header: "§5Padres:"
+  tree_parents_empty: "§5Padres: §dNinguno registrado."
+  tree_children_header: "§5Hijos:"
+  tree_children_empty: "§5Hijos: §dNinguno registrado."
+  tree_member: "§7- {0}"
+  
+  # Idioma
+  language_set: "§a¡Idioma cambiado a §eEspañol§a!"
+  language_usage: "§cUso: /lang <pt|en|es>"
+  language_invalid: "§c¡Idioma inválido! Usa: pt (Portugués), en (Inglés), es (Español)"
+  
+  # Errores generales
+  player_only: "§c¡Este comando solo puede ser usado por jugadores!"
+  no_permission: "§c¡No tienes permiso para usar este comando!"
