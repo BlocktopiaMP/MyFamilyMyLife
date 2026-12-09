@@ -1,0 +1,10 @@
+# Keep yaml on existing installations; use /familiaadmin converter mysql to migrate.
+storage:
+  type: yaml
+  mysql:
+    url: 'jdbc:mysql://localhost:3306/myfamilymylife'
+    username: 'mfml'
+    password: ''
+  mongodb:
+    uri: 'mongodb://localhost:27017'
+    database: 'myfamilymylife'
