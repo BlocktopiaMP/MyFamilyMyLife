@@ -27,7 +27,6 @@ public class EnderChestListener implements Listener {
          if (event.getClickedBlock() != null && event.getClickedBlock().getType() == Material.ENDER_CHEST) {
             if (player.isSneaking()) {
                event.setCancelled(true);
-               this.plugin.getDataManager().reloadData();
                UUID playerUUID = player.getUniqueId();
                UUID partnerUUID = this.plugin.getDataManager().getPartner(playerUUID);
                Logger var10000 = this.plugin.getLogger();
@@ -51,9 +50,9 @@ public class EnderChestListener implements Listener {
                            boolean oeSuccess = player.performCommand("oe " + partnerName);
                            this.plugin.getLogger().info("[EnderChest] Comando /oe executado: " + oeSuccess);
                            player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, SoundCategory.BLOCKS, 1.0F, 1.0F);
-                           Logger var10000 = this.plugin.getLogger();
-                           String var10001 = player.getName();
-                           var10000.info("[EnderChest] ✓ " + var10001 + " abriu o enderchest de " + partnerName);
+                           Logger actionLogger = this.plugin.getLogger();
+                           String actorName = player.getName();
+                           actionLogger.info("[EnderChest] ✓ " + actorName + " abriu o enderchest de " + partnerName);
                         }, 2L);
                      } catch (Exception e) {
                         this.plugin.getLogger().warning("Erro ao abrir enderchest: " + e.getMessage());

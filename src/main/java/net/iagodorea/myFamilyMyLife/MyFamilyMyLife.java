@@ -11,7 +11,18 @@ public final class MyFamilyMyLife extends JavaPlugin {
 
    public void onEnable() {
       this.messageManager = new MessageManager(this);
-      this.dataManager = new DataManager(this);
+      saveDefaultConfig();
+      try {
+         this.dataManager = new DataManager(this);
+      } catch (RuntimeException e) {
+         getLogger().severe("Falha ao carregar armazenamento. Plugin desativado; confira a configuracao e o banco.");
+         getServer().getPluginManager().disablePlugin(this);
+         return;
+      }
+      FamilyAdminCommand admin = new FamilyAdminCommand(this);
+      getCommand("familiaadmin").setExecutor(admin);
+      getCommand("familiaadmin").setTabCompleter(admin);
+      getServer().getPluginManager().registerEvents(admin, this);
       this.interactListener = new InteractListener(this);
       this.getServer().getPluginManager().registerEvents(this.interactListener, this);
       this.enderChestListener = new EnderChestListener(this);
@@ -53,7 +64,7 @@ public final class MyFamilyMyLife extends JavaPlugin {
 
    public void onDisable() {
       if (this.dataManager != null) {
-         this.dataManager.saveConfig();
+         this.dataManager.close();
       }
 
    }

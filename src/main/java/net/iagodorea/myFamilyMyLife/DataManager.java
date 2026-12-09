@@ -1,7 +1,5 @@
 package net.iagodorea.myFamilyMyLife;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -11,58 +9,108 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 public class DataManager {
    private final MyFamilyMyLife plugin;
-   private File file;
    private FileConfiguration config;
+   private net.iagodorea.myFamilyMyLife.storage.FamilyStorage storage;
+   private String storageType;
+   private String persisted = "";
 
    public DataManager(MyFamilyMyLife plugin) {
       this.plugin = plugin;
-      this.loadFile();
+      loadFile();
    }
 
    public void loadFile() {
-      this.file = new File(this.plugin.getDataFolder(), "families.yml");
-      if (!this.file.exists()) {
-         try {
-            if (this.file.getParentFile().mkdirs()) {
-               this.plugin.getLogger().info("Pasta do plugin criada.");
-            }
-
-            if (this.file.createNewFile()) {
-               this.plugin.getLogger().info("Arquivo families.yml criado com sucesso!");
-            }
-         } catch (IOException e) {
-            this.plugin.getLogger().severe("Não foi possível criar o arquivo families.yml!");
-            e.printStackTrace();
-         }
+      try {
+         storageType = plugin.getConfig().getString("storage.type", "yaml").toLowerCase(java.util.Locale.ROOT);
+         storage = net.iagodorea.myFamilyMyLife.storage.StorageFactory.open(storageType, plugin.getConfig(), plugin.getDataFolder().toPath());
+         reloadFromDisk();
+      } catch (Exception e) {
+         close();
+         throw new IllegalStateException("Nao foi possivel abrir o armazenamento configurado", e);
       }
-
-      this.reloadFromDisk();
    }
 
    private void reloadFromDisk() {
-      this.plugin.getLogger().info("[DataManager] reloadFromDisk() - Carregando families.yml do arquivo...");
-      this.config = YamlConfiguration.loadConfiguration(this.file);
-      this.plugin.getLogger().info("[DataManager] reloadFromDisk() - ✓ Arquivo carregado em memória");
+      try {
+         String snapshot = storage.read();
+         FileConfiguration loaded = net.iagodorea.myFamilyMyLife.storage.StorageMigration.parse(snapshot);
+         config = loaded;
+         persisted = snapshot;
+      } catch (Exception e) {
+         throw new IllegalStateException("Falha ao carregar dados; estado anterior preservado", e);
+      }
    }
 
    public void saveConfig() {
+      config.set("schema-version", 1);
+      String snapshot = config.saveToString();
       try {
-         this.config.save(this.file);
-         this.reloadFromDisk();
-      } catch (IOException e) {
-         this.plugin.getLogger().severe("Não foi possível salvar families.yml!");
-         e.printStackTrace();
+         storage.write(snapshot);
+         persisted = snapshot;
+      } catch (Exception e) {
+         try { config = net.iagodorea.myFamilyMyLife.storage.StorageMigration.parse(persisted); }
+         catch (Exception impossible) { e.addSuppressed(impossible); }
+         throw new IllegalStateException("Falha ao salvar dados", e);
       }
+   }
 
+   public String getStorageType() { return storageType; }
+
+   public java.nio.file.Path convertStorage(String type) throws Exception {
+      type = type.toLowerCase(java.util.Locale.ROOT);
+      if (type.equals(storageType)) throw new IllegalArgumentException("Este armazenamento ja esta ativo");
+      plugin.reloadConfig();
+      var target = net.iagodorea.myFamilyMyLife.storage.StorageFactory.open(type, plugin.getConfig(), plugin.getDataFolder().toPath());
+      boolean activated = false;
+      try {
+         var backup = net.iagodorea.myFamilyMyLife.storage.StorageMigration.copy(config.saveToString(), target,
+                 plugin.getDataFolder().toPath().resolve("backups"));
+         String converted = target.read();
+         FileConfiguration loaded = net.iagodorea.myFamilyMyLife.storage.StorageMigration.parse(converted);
+         plugin.getConfig().set("storage.type", type);
+         new net.iagodorea.myFamilyMyLife.storage.YamlStorage(plugin.getDataFolder().toPath().resolve("config.yml"))
+                 .write(plugin.getConfig().saveToString());
+         close();
+         storage = target;
+         storageType = type;
+         config = loaded;
+         persisted = converted;
+         activated = true;
+         return backup;
+      } finally {
+         if (!activated) {
+            plugin.getConfig().set("storage.type", storageType);
+            target.close();
+         }
+      }
+   }
+
+   public void close() {
+      if (storage != null) {
+         try { storage.close(); }
+         catch (Exception e) { plugin.getLogger().warning("Falha ao fechar armazenamento: " + e.getClass().getSimpleName()); }
+      }
+   }
+
+   public List<String> getFamilyNames() {
+      var families = config.getConfigurationSection("families");
+      return families == null ? new ArrayList<>() : new ArrayList<>(families.getKeys(false));
+   }
+
+   public void setFamilyLeader(String family, UUID member) {
+      if (!getFamilyMembers(family).contains(member.toString())) throw new IllegalArgumentException("Membro nao pertence a familia");
+      config.set("families." + family + ".leader", member.toString());
+      saveConfig();
    }
 
    public void createFamily(String familyName, UUID leader) {
+      if (familyName.isBlank() || familyName.contains(".") || familyExists(familyName) || getPlayerFamily(leader) != null)
+         throw new IllegalArgumentException("Nome invalido, familia existente ou lider ja possui familia");
       this.config.set("families." + familyName + ".leader", leader.toString());
       List<String> members = new ArrayList();
       members.add(leader.toString());
       this.config.set("families." + familyName + ".members", members);
       this.setPlayerFamily(leader, familyName);
-      this.saveConfig();
    }
 
    public boolean familyExists(String name) {
@@ -78,6 +126,9 @@ public class DataManager {
    }
 
    public void addFamilyMember(String familyName, UUID player) {
+      if (!familyExists(familyName)) throw new IllegalArgumentException("Familia inexistente");
+      String previous = getPlayerFamily(player);
+      if (previous != null && !previous.equals(familyName)) throw new IllegalArgumentException("Jogador ja possui familia");
       List<String> members = this.config.getStringList("families." + familyName + ".members");
       if (!members.contains(player.toString())) {
          members.add(player.toString());
@@ -125,7 +176,6 @@ public class DataManager {
    }
 
    public UUID getPartner(UUID player) {
-      this.reloadFromDisk();
       String s = this.config.getString("players." + String.valueOf(player) + ".partner");
       Logger var10000 = this.plugin.getLogger();
       String var10001 = String.valueOf(player);
@@ -177,13 +227,7 @@ public class DataManager {
       List<String> parents = this.config.getStringList("players." + String.valueOf(child) + ".parents");
       parents.remove(parent.toString());
       this.config.set("players." + String.valueOf(child) + ".parents", parents);
-      String childFamily = this.getPlayerFamily(child);
-      if (childFamily != null) {
-         List<String> members = this.config.getStringList("families." + childFamily + ".members");
-         members.remove(child.toString());
-         this.config.set("families." + childFamily + ".members", members);
-         this.config.set("players." + String.valueOf(child) + ".family", (Object)null);
-      }
+      removeMembership(child);
 
       this.saveConfig();
    }
@@ -195,13 +239,20 @@ public class DataManager {
    }
 
    public void deleteFamilyMember(UUID player) {
+      removeMembership(player);
+      saveConfig();
+   }
+
+   private void removeMembership(UUID player) {
       String family = this.getPlayerFamily(player);
       if (family != null) {
          List<String> members = this.config.getStringList("families." + family + ".members");
          members.remove(player.toString());
          this.config.set("families." + family + ".members", members);
          this.config.set("players." + String.valueOf(player) + ".family", (Object)null);
-         this.saveConfig();
+         if (members.isEmpty()) this.config.set("families." + family, null);
+         else if (player.toString().equals(getFamilyLeader(family)))
+            this.config.set("families." + family + ".leader", members.getFirst());
       }
 
    }
@@ -216,19 +267,16 @@ public class DataManager {
    }
 
    public void resetAllData() {
-      this.plugin.getLogger().warning("RESETANDO TODOS OS DADOS DO PLUGIN!");
+      config = new YamlConfiguration();
+      saveConfig();
+   }
 
-      try {
-         this.file.delete();
-         this.plugin.getLogger().info("Arquivo families.yml deletado!");
-         this.file.createNewFile();
-         this.plugin.getLogger().info("Novo arquivo families.yml criado!");
-         this.config = YamlConfiguration.loadConfiguration(this.file);
-         this.saveConfig();
-      } catch (IOException e) {
-         this.plugin.getLogger().severe("Erro ao resetar dados!");
-         e.printStackTrace();
-      }
+   public void setPlayerLanguage(UUID player, String language) {
+      config.set("players." + player + ".language", language);
+      saveConfig();
+   }
 
+   public String getPlayerLanguage(UUID player) {
+      return config.getString("players." + player + ".language", "pt");
    }
 }

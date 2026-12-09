@@ -6,9 +6,14 @@ authors:
   - Iago Dorea
 
 commands:
+  familiaadmin:
+    description: Gerenciar familias e converter armazenamento
+    usage: /familiaadmin [converter <yaml|mysql|mongodb>]
+    permission: mfml.admin
+    aliases: [fadmin]
   f:
     description: Comando de familias
-    usage: /f [criar|listar|adicionar|desfazer|reload]
+    usage: /f [criar|listar|adicionar|remover|desfazer|reload]
     aliases:
       - familia
   casar:
