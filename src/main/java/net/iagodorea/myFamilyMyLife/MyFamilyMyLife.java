@@ -4,62 +4,65 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MyFamilyMyLife extends JavaPlugin {
+   private DataManager dataManager;
+   private MessageManager messageManager;
+   private InteractListener interactListener;
+   private EnderChestListener enderChestListener;
 
-    private DataManager dataManager;
-    private CeremonyListener ceremonyListener;
-    private LanguageManager languageManager;
+   public void onEnable() {
+      this.messageManager = new MessageManager(this);
+      this.dataManager = new DataManager(this);
+      this.interactListener = new InteractListener(this);
+      this.getServer().getPluginManager().registerEvents(this.interactListener, this);
+      this.enderChestListener = new EnderChestListener(this);
+      this.getServer().getPluginManager().registerEvents(this.enderChestListener, this);
+      LogToggleCommand logToggle = new LogToggleCommand();
+      logToggle.setPlugin(this);
+      FamilyCommands cmds = new FamilyCommands(this, logToggle);
+      TabCompleteHandler tabCompleter = new TabCompleteHandler(this);
+      String[] commands = new String[]{"f", "casar", "casar-padre", "aceitar-fm", "recusar", "divorciar", "beijar", "adotar", "deserdar", "tpc"};
 
-    @Override
-    public void onEnable() {
-        dataManager = new DataManager(this);
+      for(String cmdName : commands) {
+         if (this.getCommand(cmdName) != null) {
+            this.getCommand(cmdName).setExecutor(cmds);
+            this.getCommand(cmdName).setTabCompleter(tabCompleter);
+            Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-registered", "command", cmdName));
+         } else {
+            Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-not-found", "command", cmdName));
+         }
+      }
 
+      if (this.getCommand("myfml") != null) {
+         this.getCommand("myfml").setExecutor(logToggle);
+         this.getCommand("myfml").setTabCompleter(logToggle);
+         Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-registered", "command", "myfml"));
+      } else {
+         Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-not-found", "command", "myfml"));
+      }
 
-        languageManager = new LanguageManager(this);
+      DebugCommand debugCmd = new DebugCommand(this);
+      if (this.getCommand("debugpartner") != null) {
+         this.getCommand("debugpartner").setExecutor(debugCmd);
+         Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-registered", "command", "debugpartner"));
+      } else {
+         Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.command-not-found", "command", "debugpartner"));
+      }
 
-        ceremonyListener = new CeremonyListener(this);
-        getServer().getPluginManager().registerEvents(ceremonyListener, this);
+      Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.startup"));
+   }
 
-        FamilyCommands cmds = new FamilyCommands(this);
-        TabCompleteHandler tabCompleter = new TabCompleteHandler(this);
-        
-        getCommand("familia").setExecutor(cmds);
-        getCommand("familia").setTabCompleter(tabCompleter);
-        
-        getCommand("casar").setExecutor(cmds);
-        getCommand("casar").setTabCompleter(tabCompleter);
-        
-        getCommand("adotar").setExecutor(cmds);
-        getCommand("adotar").setTabCompleter(tabCompleter);
-        
-        getCommand("beijar").setExecutor(cmds);
-        getCommand("beijar").setTabCompleter(tabCompleter);
-        
-        getCommand("divorciar").setExecutor(cmds);
-        getCommand("tree").setExecutor(cmds);
-        getCommand("aceitar").setExecutor(cmds);
-        
-        getCommand("lang").setExecutor(cmds);
-        getCommand("lang").setTabCompleter(tabCompleter);
+   public void onDisable() {
+      if (this.dataManager != null) {
+         this.dataManager.saveConfig();
+      }
 
-        Bukkit.getConsoleSender().sendMessage("§d§l[MFMV] Plugin Iniciado com sucesso!! (Versão 1.21)");
-    }
+   }
 
-    @Override
-    public void onDisable() {
-        if (dataManager != null) {
-            dataManager.saveConfig();
-        }
-    }
+   public DataManager getDataManager() {
+      return this.dataManager;
+   }
 
-    public DataManager getDataManager() {
-        return dataManager;
-    }
-
-    public LanguageManager getLanguageManager() {
-        return languageManager;
-    }
-
-    public CeremonyListener getCeremonyListener() {
-        return ceremonyListener;
-    }
+   public MessageManager getMessageManager() {
+      return this.messageManager;
+   }
 }

@@ -1,34 +1,60 @@
-name: MyFamilyMyLife
-version: 1.6.4
+﻿name: MyFamilyMyLife
+version: 1.21.8
 main: net.iagodorea.myFamilyMyLife.MyFamilyMyLife
-api-version: 1.21
-authors: [Iago Dórea]
+api-version: '1.21'
+authors:
+  - Iago Dorea
+
 commands:
-  familia:
-    description: Comandos principais de familia
-    aliases: [f, family, familia]
+  f:
+    description: Comando de familias
+    usage: /f [criar|listar|adicionar|desfazer|reload]
+    aliases:
+      - familia
   casar:
-    description: Pedir em casamento ou realizar casamento (admin)
-    aliases: [marry, casar]
+    description: Pedir em casamento
+    usage: /casar <jogador>
+  casar-padre:
+    description: Casar dois jogadores como padre
+    usage: /casar-padre <jogador1> <jogador2>
+    permission: mfml.padre
+  aceitar-fm:
+    description: Aceitar casamento ou adocao
+    usage: /aceitar-fm
+  recusar:
+    description: Recusar casamento ou adocao
+    usage: /recusar
   divorciar:
-    description: Divorciar do parceiro atual
-    aliases: [divorce, divorciar]
-  adotar:
-    description: Adotar um filho
-    aliases: [adopt, adoptar]
+    description: Divorciar
+    usage: /divorciar
   beijar:
-    description: Beijar outro jogador
-    aliases: [kiss, besar]
-  tree:
-    description: Ver a arvore genealogica
-    aliases: [tree, arbol, family_tree]
-  aceitar:
-    description: Aceitar pedidos pendentes
-    aliases: [accept, aceptar]
-  lang:
-    description: Alterar o idioma do jogo
-    aliases: [language, idioma]
+    description: Beijar seu parceiro
+    usage: /beijar <jogador>
+  adotar:
+    description: Pedir para adotar alguem
+    usage: /adotar <jogador>
+  deserdar:
+    description: Deserdar um filho
+    usage: /deserdar <jogador>
+  tpc:
+    description: Teleportar para seu cônjuge
+    usage: /tpc
+  myfml:
+    description: Comandos do MyFamilyMyLife
+    usage: /myfml log <on|off|toggle> | /myfml reset all [ADMIN]
+    permission: mfml.log
+  debugpartner:
+    description: Debug comando para partners
+    usage: /debugpartner <player> <check|set|reload>
+    permission: mfml.admin
+
 permissions:
+  mfml.log:
+    description: Recebe logs de acoes do plugin
+    default: op
+  mfml.padre:
+    description: Permissao para usar /casar-padre
+    default: op
   mfml.admin:
-    description: Permissão para forçar casamentos e gerenciar tudo
+    description: Permissao para comandos de admin
     default: op

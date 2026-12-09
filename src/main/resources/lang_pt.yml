@@ -1,61 +1,283 @@
-# Tradução em Português
-messages:
-  # Comandos gerais
-  command_family_usage: "§eUso: /familia criar <nome>, /familia listar <nome>"
-  command_family_create_usage: "§cUso: /familia criar <NomeDaFamilia>"
-  
-  # Família
-  family_already_exists: "§cEsta família já existe!"
-  family_created: "§aFamília {0} criada com sucesso!"
-  family_not_found: "§cFamília {0} não encontrada!"
-  family_list_header: "§d--- Membros da Família {0} ---"
-  family_list_item: "§e{0}: §a{1} membros"
-  not_in_family: "§cVocê não está em nenhuma família!"
-  
-  # Casamento
-  marry_usage: "§cUso: /casar <jogador>"
-  marry_request_sent: "§aVocê enviou um pedido de casamento para §e{0}§a!"
-  marry_request_received: "§e{0}§a pediu você em casamento! Digite §e/aceitar§a para aceitar!"
-  marry_already_married: "§cVocê já está casado!"
-  marry_target_married: "§cEste jogador já está casado!"
-  marry_player_not_found: "§cJogador não encontrado!"
-  marry_success: "§a§l{0}§r§a se casou com §l{1}§r§a! Parabéns! 💍"
-  
-  # Divórcio
-  divorce_not_married: "§cVocê não está casado!"
-  divorce_success: "§cVocê se divorciou de {0}."
-  divorce_partner_notification: "§c{0} se divorciou de você."
-  
-  # Adoção
-  adopt_usage: "§cUso: /adotar <jogador>"
-  adopt_request_sent: "§aVocê enviou um pedido de adoção para §e{0}§a!"
-  adopt_request_received: "§e{0}§a quer te adotar! Digite §e/aceitar§a para entrar na família!"
-  adopt_already_has_parent: "§cEste jogador já tem pais!"
-  
-  # Beijo
-  kiss_usage: "§cUso: /beijar <jogador>"
-  kiss_request_sent: "§aVocê enviou um pedido de beijo para §e{0}§a!"
-  kiss_request_received: "§e{0}§a quer lhe beijar! Digite §e/aceitar§a para aceitar!"
-  
-  # Aceitar pedidos
-  accept_no_requests: "§cVocê não tem pedidos pendentes!"
-  accept_usage: "§eVocê tem {0} pedido(s) pendente(s)!"
-  accept_usage_pending: "§cDigite §e/aceitar <nome>§c para aceitar um pedido específico"
-  
-  # Árvore genealógica
-  tree_header: "§5§l--- Árvore Genealógica ---"
-  tree_partner: "§5Parceiro(a): §d{0}"
-  tree_parents_header: "§5Pais:"
-  tree_parents_empty: "§5Pais: §dNenhum registrado."
-  tree_children_header: "§5Filhos:"
-  tree_children_empty: "§5Filhos: §dNenhum registrado."
-  tree_member: "§7- {0}"
-  
-  # Idioma
-  language_set: "§aIdioma alterado para §ePortuguês§a!"
-  language_usage: "§cUso: /lang <pt|en|es>"
-  language_invalid: "§cIdioma inválido! Use: pt (Português), en (Inglês), es (Espanhol)"
-  
-  # Erros gerais
-  player_only: "§cEste comando só pode ser usado por jogadores!"
-  no_permission: "§cVocê não tem permissão para usar este comando!"
+# ========================================
+# MyFamilyMyLife§8 - §7Mensagens§8 - §7By Dórea [3
+# ========================================
+
+# Mensagens de Erro Gerais
+error:
+  only-players: "[lang]x[args][arg]§4 ❌ §cApenas jogadores podem usar este comando.[/arg][arg]§4 ❌ §cSolo los jugadores pueden usar este comando.[/arg][arg]§4 ❌ §cOnly players can use this command.[/arg][/args][/lang]"
+  player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador §f{player}§c não encontrado.[/arg][arg]§4 ❌ §cJugador §f{player}§c no encontrado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c not found.[/arg][/args][/lang]"
+  no-permission: "[lang]x[args][arg]§4 ❌ §cVocê não tem permissão para isso.[/arg][arg]§4 ❌ §cNo tienes permiso para eso.[/arg][arg]§4 ❌ §cYou don't have permission for that.[/arg][/args][/lang]"
+  unknown-command: "[lang]x[args][arg]§4 ❌ §cComando desconhecido.[/arg][arg]§4 ❌ §cComando desconocido.[/arg][arg]§4 ❌ §cUnknown command.[/arg][/args][/lang]"
+  not-married: "[lang]x[args][arg]§4 ❌ §cVocê não está casado.[/arg][arg]§4 ❌ §cNo estás casado.[/arg][arg]§4 ❌ §cYou are not married.[/arg][/args][/lang]"
+
+# Comando /f (Família)
+family:
+  help:
+    tree: "[lang]x[args][arg]§7 ⏵ §f/f§8 - §7Ver sua árvore genealógica;[/arg][arg]§7 ⏵ §f/f§8 - §7Ver tu árbol genealógico;[/arg][arg]§7 ⏵ §f/f§8 - §7View your family tree;[/arg][/args][/lang]"
+    create: "[lang]x[args][arg]§7 ⏵ §f/f criar [nome]§8 - §7Criar uma nova família;[/arg][arg]§7 ⏵ §f/f crear [nombre]§8 - §7Crear una nueva familia;[/arg][arg]§7 ⏵ §f/f create [name]§8 - §7Create a new family;[/arg][/args][/lang]"
+    list: "[lang]x[args][arg]§7 ⏵ §f/f listar [nome]§8 - §7Ver integrantes da família;[/arg][arg]§7 ⏵ §f/f listar [nombre]§8 - §7Ver integrantes de la familia;[/arg][arg]§7 ⏵ §f/f list [name]§8 - §7View family members;[/arg][/args][/lang]"
+    add: "[lang]x[args][arg]§7 ⏵ §f/f adicionar [jogador]§8 - §7Adicionar alguém à família;[/arg][arg]§7 ⏵ §f/f añadir [jugador]§8 - §7Añadir alguien a la familia;[/arg][arg]§7 ⏵ §f/f add [player]§8 - §7Add someone to the family;[/arg][/args][/lang]"
+    disband: "[lang]x[args][arg]§7 ⏵ §f/f desbandar§8 - §7Desfazer sua família;[/arg][arg]§7 ⏵ §f/f disolver§8 - §7Disolver tu familia;[/arg][arg]§7 ⏵ §f/f disband§8 - §7Disband your family;[/arg][/args][/lang]"
+    reload: "[lang]x[args][arg]§7 ⏵ §f/f reload§8 - §7Recarregar configurações §8[ADMIN][/arg][arg]§7 ⏵ §f/f reload§8 - §7Recargar configuraciones §8[ADMIN][/arg][arg]§7 ⏵ §f/f reload§8 - §7Reload settings §8[ADMIN][/arg][/args][/lang]"
+
+  criar:
+    usage: "[lang]x[args][arg]§7 ⏵ §f/f criar [nome][/arg][arg]§7 ⏵ §f/f crear [nombre][/arg][arg]§7 ⏵ §f/f create [name][/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§2 ✔ §aFamília §3{family}§a criada com sucesso![/arg][arg]§2 ✔ §aFamilia §3{family}§a creada con éxito![/arg][arg]§2 ✔ §aFamily §3{family}§a successfully created![/arg][/args][/lang]"
+    already-exists: "[lang]x[args][arg]§4 ❌ §cJá existe uma família com esse nome.[/arg][arg]§4 ❌ §cYa existe una familia con ese nombre.[/arg][arg]§4 ❌ §cA family with that name already exists.[/arg][/args][/lang]"
+
+  listar:
+    usage: "[lang]x[args][arg]§7 ⏵ §f/f listar [nome][/arg][arg]§7 ⏵ §f/f listar [nombre][/arg][arg]§7 ⏵ §f/f list [name][/arg][/args][/lang]"
+    family-not-found: "[lang]x[args][arg]§4 ❌ §cNão foi encontrada nenhuma família com esse nome.[/arg][arg]§4 ❌ §cNo se encontró ninguna familia con ese nombre.[/arg][arg]§4 ❌ §cNo family found with that name.[/arg][/args][/lang]"
+
+  adicionar:
+    usage: "[lang]x[args][arg]§7 ⏵ §f/f adicionar [jogador][/arg][arg]§7 ⏵ §f/f añadir [jugador][/arg][arg]§7 ⏵ §f/f add [player][/arg][/args][/lang]"
+    not-in-family: "[lang]x[args][arg]§4 ❌ §cVocê não pertence a nenhuma família.[/arg][arg]§4 ❌ §cNo perteneces a ninguna familia.[/arg][arg]§4 ❌ §cYou are not in any family.[/arg][/args][/lang]"
+    not-leader: "[lang]x[args][arg]§4 ❌ §cApenas o líder da família pode adicionar novos integrantes.[/arg][arg]§4 ❌ §cSolo el líder de la familia puede añadir nuevos integrantes.[/arg][arg]§4 ❌ §cOnly the family leader can add new members.[/arg][/args][/lang]"
+    player-already-in-family: "[lang]x[args][arg]§4 ❌ §cEste jogador faz parte de outra família.[/arg][arg]§4 ❌ §cEste jugador forma parte de otra familia.[/arg][arg]§4 ❌ §cThis player is already in another family.[/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§2 ✔ §a§f{player}§a foi adicionado à família![/arg][arg]§2 ✔ §a§f{player}§a fue añadido a la familia![/arg][arg]§2 ✔ §a§f{player}§a was added to the family![/arg][/args][/lang]"
+    target-message: "[lang]x[args][arg]§2 ✔ §aVocê agora faz parte da família §3{family}§a![/arg][arg]§2 ✔ §aAhora formas parte de la familia §3{family}§a![/arg][arg]§2 ✔ §aYou are now part of the family §3{family}§a![/arg][/args][/lang]"
+
+  desbandar:
+    not-in-family: "[lang]x[args][arg]§4 ❌ §cVocê não pertence a nenhuma família.[/arg][arg]§4 ❌ §cNo perteneces a ninguna familia.[/arg][arg]§4 ❌ §cYou are not in any family.[/arg][/args][/lang]"
+    not-leader: "[lang]x[args][arg]§4 ❌ §cApenas o líder da família pode desfazê-la.[/arg][arg]§4 ❌ §cSolo el líder de la familia puede disolverla.[/arg][arg]§4 ❌ §cOnly the family leader can disband it.[/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§4 ⚠ §cSua família foi desfeita.[/arg][arg]§4 ⚠ §cTu familia fue disuelta.[/arg][arg]§4 ⚠ §cYour family has been disbanded.[/arg][/args][/lang]"
+    broadcast: "[lang]x[args][arg]§4 ⚠ §cA família §3{family}§c foi desfeita.[/arg][arg]§4 ⚠ §cLa familia §3{family}§c fue disuelta.[/arg][arg]§4 ⚠ §cThe family §3{family}§c has been disbanded.[/arg][/args][/lang]"
+
+  reload:
+    success: "[lang]x[args][arg]§2 ✔ §aDados recarregados com sucesso![/arg][arg]§2 ✔ §aDatos recargados con éxito![/arg][arg]§2 ✔ §aData reloaded successfully![/arg][/args][/lang]"
+
+  casar:
+    usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/casar [jogador][/arg][arg]§2 ✔ §aFormato: §f/casar [jugador][/arg][arg]§2 ✔ §aFormat: §f/marry [player][/arg][/args][/lang]"
+    player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador §f{player}§c não encontrado.[/arg][arg]§4 ❌ §cJugador §f{player}§c no encontrado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c not found.[/arg][/args][/lang]"
+    self-marry: "[lang]x[args][arg]§4 ❌ §cVocê não pode se casar consigo mesmo.[/arg][arg]§4 ❌ §cNo puedes casarte contigo mismo.[/arg][arg]§4 ❌ §cYou cannot marry yourself.[/arg][/args][/lang]"
+    no-family: "[lang]x[args][arg]§4 ❌ §cPelo menos um dos dois precisa estar em uma família.[/arg][arg]§4 ❌ §cAl menos uno de los dos necesita estar en una familia.[/arg][arg]§4 ❌ §cAt least one of you needs to be in a family.[/arg][/args][/lang]"
+    incestuous: "[lang]x[args][arg]§4 ❌ §cVocê não pode se casar com parentes de primeiro grau.[/arg][arg]§4 ❌ §cNo puedes casarte con parientes de primer grado.[/arg][arg]§4 ❌ §cYou cannot marry close relatives.[/arg][/args][/lang]"
+    incestuous-padre: "[lang]x[args][arg]§4 ❌ §cNão é permitido casar parentes de primeiro grau.[/arg][arg]§4 ❌ §cNo está permitido casar parientes de primer grado.[/arg][arg]§4 ❌ §cMarrying close relatives is not allowed.[/arg][/args][/lang]"
+    different-players: "[lang]x[args][arg]§4 ❌ §cNão é possível casar a mesma pessoa.[/arg][arg]§4 ❌ §cNo es posible casar a la misma persona.[/arg][arg]§4 ❌ §cYou cannot marry the same person.[/arg][/args][/lang]"
+    player-already-married: "[lang]x[args][arg]§4 ❌ §cO jogador §f{player}§c já está casado.[/arg][arg]§4 ❌ §cEl jugador §f{player}§c ya está casado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c is already married.[/arg][/args][/lang]"
+    already-married: "[lang]x[args][arg]§4 ❌ §cVocê já está casado.[/arg][arg]§4 ❌ §cYa estás casado.[/arg][arg]§4 ❌ §cYou are already married.[/arg][/args][/lang]"
+    target-already-married: "[lang]x[args][arg]§4 ❌ §cEste jogador já está casado.[/arg][arg]§4 ❌ §cEste jugador ya está casado.[/arg][arg]§4 ❌ §cThis player is already married.[/arg][/args][/lang]"
+    already-married-together: "[lang]x[args][arg]§4 ❌ §cEstes jogadores já estão casados.[/arg][arg]§4 ❌ §cEstos jugadores ya están casados.[/arg][arg]§4 ❌ §cThese players are already married.[/arg][/args][/lang]"
+    ascendant: "[lang]x[args][arg]§4 ❌ §cVocê não pode se casar com seu ascendente.[/arg][arg]§4 ❌ §cNo puedes casarte con tu ascendiente.[/arg][arg]§4 ❌ §cYou cannot marry your ascendant.[/arg][/args][/lang]"
+    request-sent: "[lang]x[args][arg]§2 ✔ §aPedido de casamento enviado para §f{player}§a![/arg][arg]§2 ✔ §aSolicitud de matrimonio enviada a §f{player}§a![/arg][arg]§2 ✔ §aMarriage request sent to §f{player}§a![/arg][/args][/lang]"
+    request-received: "[lang]x[args][arg]§4 ❤ §c{player}§d pediu você em casamento![/arg][arg]§4 ❤ §c{player}§d te pidió matrimonio![/arg][arg]§4 ❤ §c{player}§d proposed to you![/arg][/args][/lang]"
+
+  casar-padre:
+    usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/casar-padre [jogador1] [jogador2][/arg][arg]§2 ✔ §aFormato: §f/casar-padre [jugador1] [jugador2][/arg][arg]§2 ✔ §aFormat: §f/marry-priest [player1] [player2][/arg][/args][/lang]"
+    player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador §f{player}§c não encontrado.[/arg][arg]§4 ❌ §cJugador §f{player}§c no encontrado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c not found.[/arg][/args][/lang]"
+    request-received: "[lang]x[args][arg]§5§l ⏻ §f{priest}§d será o Padre de seu casamento com §f{player}§d.[/arg][arg]§5§l ⏻ §f{priest}§d será el Padre de su matrimonio con §f{player}§d.[/arg][arg]§5§l ⏻ §f{priest}§d will be the Priest for your marriage with §f{player}§d.[/arg][/args][/lang]"
+    request-sent: "[lang]x[args][arg]§2 ✔ §aOs pedidos foram enviados aos jogadores.[/arg][arg]§2 ✔ §aLas solicitudes fueron enviadas a los jugadores.[/arg][arg]§2 ✔ §aRequests have been sent to the players.[/arg][/args][/lang]"
+
+  request:
+    header: ""
+    accept: "[lang]x[args][arg]§7 ⏵ §dUse §f/aceitar-fm ou §f/recusar-fm[/arg][arg]§7 ⏵ §dUsa §f/aceitar-fm o §f/recusar-fm[/arg][arg]§7 ⏵ §dUse §f/accept-fm or §f/deny-fm[/arg][/args][/lang]"
+    deny: "[lang]x[args][arg]§7 ⏵ §dpara responder.[/arg][arg]§7 ⏵ §dpara responder.[/arg][arg]§7 ⏵ §dto respond.[/arg][/args][/lang]"
+    footer: ""
+
+  casamento:
+    success: "[lang]x[args][arg]§4 ❤ §cVocê se casou com §f{player}§c![/arg][arg]§4 ❤ §cTe casaste con §f{player}§c![/arg][arg]§4 ❤ §cYou married §f{player}§c![/arg][/args][/lang]"
+    broadcast: "[lang]x[args][arg]§4 ❤ §f{player1}§d se casou com §f{player2}§f§d![/arg][arg]§4 ❤ §f{player1}§d se casó con §f{player2}§f§d![/arg][arg]§4 ❤ §f{player1}§d married §f{player2}§f§d![/arg][/args][/lang]"
+    broadcast-padre: "[lang]x[args][arg]§4 ❤ §f§d{player1}§f§c se casou com §f§d{player2}§f§c![/arg][arg]§4 ❤ §f§d{player1}§f§c se casó con §f§d{player2}§f§c![/arg][arg]§4 ❤ §f§d{player1}§f§c married §f§d{player2}§f§c![/arg][/args][/lang]"
+
+  adocao:
+    success-adopted: "[lang]x[args][arg]§2 ✔ §aVocê foi adotado por §f{player}§a![/arg][arg]§2 ✔ §aFuiste adoptado por §f{player}§a![/arg][arg]§2 ✔ §aYou were adopted by §f{player}§a![/arg][/args][/lang]"
+    success-adopter: "[lang]x[args][arg]§2 ✔ §aVocê adotou §f{player}§a![/arg][arg]§2 ✔ §aAdoptaste a §f{player}§a![/arg][arg]§2 ✔ §aYou adopted §f{player}§a![/arg][/args][/lang]"
+    broadcast: "[lang]x[args][arg]§2 ☻ §f{child}§a foi adotado por §f{parent}§a, bem-vindo(a) à família![/arg][arg]§2 ☻ §f{child}§a fue adoptado por §f{parent}§a, ¡bienvenido a la familia![/arg][arg]§2 ☻ §f{child}§a was adopted by §f{parent}§a, welcome to the family![/arg][/args][/lang]"
+
+  adotar:
+    usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/adotar [jogador][/arg][arg]§2 ✔ §aFormato: §f/adoptar [jugador][/arg][arg]§2 ✔ §aFormat: §f/adopt [player][/arg][/args][/lang]"
+    self: "[lang]x[args][arg]§4 ❌ §cVocê não pode adotar a si mesmo.[/arg][arg]§4 ❌ §cNo puedes adoptarte a ti mismo.[/arg][arg]§4 ❌ §cYou cannot adopt yourself.[/arg][/args][/lang]"
+    cannot-adopt-ascendant: "[lang]x[args][arg]§4 ❌ §cVocê não pode adotar seu ascendente.[/arg][arg]§4 ❌ §cNo puedes adoptar a tu ascendiente.[/arg][arg]§4 ❌ §cYou cannot adopt your ascendant.[/arg][/args][/lang]"
+    cannot-adopt-partner: "[lang]x[args][arg]§4 ❌ §cVocê não pode adotar seu cônjuge.[/arg][arg]§4 ❌ §cNo puedes adoptar a tu cónyuge.[/arg][arg]§4 ❌ §cYou cannot adopt your spouse.[/arg][/args][/lang]"
+    not-in-family: "[lang]x[args][arg]§4 ☻ §cVocê precisa estar em uma família para adotar.[/arg][arg]§4 ☻ §cNecesitas estar en una familia para adoptar.[/arg][arg]§4 ☻ §cYou need to be in a family to adopt.[/arg][/args][/lang]"
+    request-sent: "[lang]x[args][arg]§2 ✔ §aPedido de adoção enviado para §f{player}§a![/arg][arg]§2 ✔ §aSolicitud de adopción enviada a §f{player}§a![/arg][arg]§2 ✔ §aAdoption request sent to §f{player}§a![/arg][/args][/lang]"
+    request-received: "[lang]x[args][arg]§2 ☻ §f§f{player}§a quer te adotar![/arg][arg]§2 ☻ §f§f{player}§a quiere adoptarte![/arg][arg]§2 ☻ §f§f{player}§a wants to adopt you![/arg][/args][/lang]"
+
+  rejeicao:
+    marriage-denied: "[lang]x[args][arg]§4 ❤ §cVocê recusou o pedido de casamento.[/arg][arg]§4 ❤ §cRechazaste la solicitud de matrimonio.[/arg][arg]§4 ❤ §cYou rejected the marriage proposal.[/arg][/args][/lang]"
+    marriage-rejected: "[lang]x[args][arg]§4 ❤ §f{player}§c recusou seu pedido de casamento.[/arg][arg]§4 ❤ §f{player}§c rechazó tu solicitud de matrimonio.[/arg][arg]§4 ❤ §f{player}§c rejected your marriage proposal.[/arg][/args][/lang]"
+    adoption-denied: "[lang]x[args][arg]§4 ☻ §cVocê recusou o pedido de adoção.[/arg][arg]§4 ☻ §cRechazaste la solicitud de adopción.[/arg][arg]§4 ☻ §cYou rejected the adoption request.[/arg][/args][/lang]"
+    adoption-rejected: "[lang]x[args][arg]§4 ☻ §f{player}§c recusou seu pedido de adoção.[/arg][arg]§4 ☻ §f{player}§c rechazó tu solicitud de adopción.[/arg][arg]§4 ☻ §f{player}§c rejected your adoption request.[/arg][/args][/lang]"
+
+  divorcio:
+    success: "[lang]x[args][arg]§2 ❤ §aVocê se divorciou de §f{player}.[/arg][arg]§2 ❤ §aTe divorciaste de §f{player}.[/arg][arg]§2 ❤ §aYou divorced §f{player}.[/arg][/args][/lang]"
+    notified: "[lang]x[args][arg]§4 ❤ §f{player}§c se divorciou de você.[/arg][arg]§4 ❤ §f{player}§c se divorció de ti.[/arg][arg]§4 ❤ §f{player}§c divorced you.[/arg][/args][/lang]"
+    removed-from-family: "[lang]x[args][arg]§4 ❌ §cVocê foi removido da família.[/arg][arg]§4 ❌ §cFuiste removido de la familia.[/arg][arg]§4 ❌ §cYou were removed from the family.[/arg][/args][/lang]"
+
+  beijar:
+    usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/beijar [jogador][/arg][arg]§2 ✔ §aFormato: §f/besar [jugador][/arg][arg]§2 ✔ §aFormat: §f/kiss [player][/arg][/args][/lang]"
+    cooldown: "[lang]x[args][arg]§4 ❤ §cAguarde {time}s para beijar novamente.[/arg][arg]§4 ❤ §cEspera {time}s para besar de nuevo.[/arg][arg]§4 ❤ §cWait {time}s to kiss again.[/arg][/args][/lang]"
+    not-partner: "[lang]x[args][arg]§4 ❤ §cVocê só pode beijar seu cônjuge.[/arg][arg]§4 ❤ §cSolo puedes besar a tu cónyuge.[/arg][arg]§4 ❤ §cYou can only kiss your spouse.[/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§4 ❤ §cVocê beijou §f{player}§c![/arg][arg]§4 ❤ §cBesaste a §f{player}§c![/arg][arg]§4 ❤ §cYou kissed §f{player}§c![/arg][/args][/lang]"
+    kissed: "[lang]x[args][arg]§4 ❤ §c§f{player}§c beijou você![/arg][arg]§4 ❤ §c§f{player}§c te besó![/arg][arg]§4 ❤ §c§f{player}§c kissed you![/arg][/args][/lang]"
+
+  deserdar:
+    usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/deserdar [jogador][/arg][arg]§2 ✔ §aFormato: §f/desheredar [jugador][/arg][arg]§2 ✔ §aFormat: §f/disown [player][/arg][/args][/lang]"
+    not-child: "[lang]x[args][arg]§4 ❌ §f{player}§c não é seu filho.[/arg][arg]§4 ❌ §f{player}§c no es tu hijo.[/arg][arg]§4 ❌ §f{player}§c is not your child.[/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§2 ✔ §aVocê deserdou §f{player}§a.[/arg][arg]§2 ✔ §aDesheredaste a §f{player}§a.[/arg][arg]§2 ✔ §aYou disowned §f{player}§a.[/arg][/args][/lang]"
+    disowned: "[lang]x[args][arg]§4 ☻ §f{player}§c deserdou você.[/arg][arg]§4 ☻ §f{player}§c te desheredó.[/arg][arg]§4 ☻ §f{player}§c disowned you.[/arg][/args][/lang]"
+    broadcast: "[lang]x[args][arg]§4 ☻ §f{parent}§c deserdou §f{child}§c.[/arg][arg]§4 ☻ §f{parent}§c desheredó a §f{child}§c.[/arg][arg]§4 ☻ §f{parent}§c disowned §f{child}§c.[/arg][/args][/lang]"
+
+  pendente:
+    none: "[lang]x[args][arg]§4 ❌ §cVocê não tem nenhum pedido pendente.[/arg][arg]§4 ❌ §cNo tienes ninguna solicitud pendiente.[/arg][arg]§4 ❌ §cYou have no pending requests.[/arg][/args][/lang]"
+
+  acceptation:
+    player-accepted: "[lang]x[args][arg]§2 ❤ §a§f{player}§a aceitou o pedido de casamento![/arg][arg]§2 ❤ §a§f{player}§a aceptó la solicitud de matrimonio![/arg][arg]§2 ❤ §a§f{player}§a accepted the marriage proposal![/arg][/args][/lang]"
+
+  cerimonia:
+    header: "\n[lang]x[args][arg]§d§l§4❤ §c§lCERIMÔNIA DE CASAMENTO §4❤§d§l[/arg][arg]§d§l§4❤ §c§lCEREMONIA DE MATRIMONIO §4❤§d§l[/arg][arg]§d§l§4❤ §c§lWEDDING CEREMONY §4❤§d§l[/arg][/args][/lang]\n§d"
+    footer: "§d§l"
+    blank: "§d"
+    welcome: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Sejam todos muito bem-vindos a esta cerimônia![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: ¡Sean todos muy bienvenidos a esta ceremonia![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Welcome, everyone, to this ceremony![/arg][/args][/lang]"
+    gathering: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aqui para unir em sagrados laços de amor e compromisso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aquí para unir en sagrados lazos de amor y compromiso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: We are gathered here to unite in sacred bonds of love and commitment.[/arg][/args][/lang]"
+    vows: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aqui para unir em sagrados laços de amor e compromisso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aquí para unir en sagrados lazos de amor y compromiso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: We are gathered here to unite in sacred bonds of love and commitment.[/arg][/args][/lang]"
+    question1-priest: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, você aceita §d{player2}§f como seu legítimo cônjuge, amando-o e respeitando-o durante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, ¿aceptas a §d{player2}§f como tu legítimo cónyuge, amándolo y respetándolo durante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, do you accept §d{player2}§f as your lawful spouse, to love and honor throughout your stay in Brick Thorn?[/arg][/args][/lang]"
+    question1-player2: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: E você, §d{player1}§f, aceita §d{player2}§f como seu legítimo cônjuge, amando-o e respeitando-o durante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: ¿Y tú, §d{player1}§f, aceptas a §d{player2}§f como tu legítimo cónyuge, amándolo y respetándolo durante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: And you, §d{player1}§f, do you accept §d{player2}§f as your lawful spouse, to love and honor throughout your stay in Brick Thorn?[/arg][/args][/lang]"
+    acceptance-priest: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player}§f: Eu aceito! §c❤[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player}§f: ¡Acepto! §c❤[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player}§f: Yes, I do! §c❤[/arg][/args][/lang]"
+    question2-priest: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, você aceita §d{player1}§f como seu legítimo cônjuge, amando-o e respeitando-o durante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, ¿aceptas a §d{player1}§f como tu legítimo cónyuge, amándolo y respetándolo durante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, do you accept §d{player1}§f as your lawful spouse, to love and honor throughout your stay in Brick Thorn?[/arg][/args][/lang]"
+    question2-player2: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, você aceita §d{player1}§f como seu legítimo cônjuge, amando-o e respeitando-o durante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, ¿aceptas a §d{player1}§f como tu legítimo cónyuge, amándolo y respetándolo durante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player2}§f, do you accept §d{player1}§f as your lawful spouse, to love and honor throughout your stay in Brick Thorn?[/arg][/args][/lang]"
+    acceptance-player2-self: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player2}§f: Aceito! §c❤[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player2}§f: ¡Acepto! §c❤[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player2}§f: Yes! §c❤[/arg][/args][/lang]"
+    conclusion1: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Então, pelo poder a mim investido, eu vos declaro casados![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Entonces, por el poder a mí investido, ¡yo os declaro casados![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Then, by the power vested in me, I now declare you married![/arg][/args][/lang]"
+
+# Comando /casar
+marriage:
+  usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/casar [jogador][/arg][arg]§2 ✔ §aFormato: §f/casar [jugador][/arg][arg]§2 ✔ §aFormat: §f/marry [player][/arg][/args][/lang]"
+  cannot-marry-yourself: "[lang]x[args][arg]§4 ❌ §cVocê não pode se casar consigo mesmo.[/arg][arg]§4 ❌ §cNo puedes casarte contigo mismo.[/arg][arg]§4 ❌ §cYou cannot marry yourself.[/arg][/args][/lang]"
+  already-married: "[lang]x[args][arg]§4 ❌ §cVocê já está casado.[/arg][arg]§4 ❌ §cYa estás casado.[/arg][arg]§4 ❌ §cYou are already married.[/arg][/args][/lang]"
+  target-already-married: "[lang]x[args][arg]§4 ❌ §cEste jogador já está casado.[/arg][arg]§4 ❌ §cEste jugador ya está casado.[/arg][arg]§4 ❌ §cThis player is already married.[/arg][/args][/lang]"
+  need-family: "[lang]x[args][arg]§4 ❌ §cPelo menos um dos dois precisa estar em uma família.[/arg][arg]§4 ❌ §cAl menos uno de los dos necesita estar en una familia.[/arg][arg]§4 ❌ §cAt least one of you needs to be in a family.[/arg][/args][/lang]"
+  incest-forbidden: "[lang]x[args][arg]§4 ❌ §cVocê não pode se casar com parentes de primeiro grau.[/arg][arg]§4 ❌ §cNo puedes casarte con parientes de primer grado.[/arg][arg]§4 ❌ §cYou cannot marry close relatives.[/arg][/args][/lang]"
+  priest-need-family-error: "[lang]x[args][arg]§4 ❌ §cPelo menos um dos dois precisa estar em uma família.[/arg][arg]§4 ❌ §cAl menos uno de los dos necesita estar en una familia.[/arg][arg]§4 ❌ §cAt least one of you needs to be in a family.[/arg][/args][/lang]"
+
+  request-sent: "[lang]x[args][arg]§2 ✔ §aPedido de casamento enviado para §f{player}§a![/arg][arg]§2 ✔ §aSolicitud de matrimonio enviada a §f{player}§a![/arg][arg]§2 ✔ §aMarriage request sent to §f{player}§a![/arg][/args][/lang]"
+  request-received: "[lang]x[args][arg]§4\n§4❤ §f{player}§d pediu você em casamento!\n §7 ⏵ §cUse §f/aceitar-fm§c ou §f/recusar-fm\n §7 ⏵ §cpara responder.\n §4[/arg][arg]§4\n§4❤ §f{player}§d te pidió matrimonio!\n §7 ⏵ §cUsa §f/aceitar-fm§c o §f/recusar-fm\n §7 ⏵ §cpara responder.\n §4[/arg][arg]§4\n§4❤ §f{player}§d proposed to you!\n §7 ⏵ §cUse §f/accept-fm§c or §f/deny-fm\n §7 ⏵ §cto respond.\n §4[/arg][/args][/lang]"
+  accepted: "[lang]x[args][arg]§4 ❤ §cVocê se casou com §f{player}§c![/arg][arg]§4 ❤ §cTe casaste con §f{player}§c![/arg][arg]§4 ❤ §cYou married §f{player}§c![/arg][/args][/lang]"
+  broadcast: "[lang]x[args][arg]§4 ❤ §f{player1}§c se casou com §d§d{player2}§f§d! ❤[/arg][arg]§4 ❤ §f{player1}§c se casó con §d§d{player2}§f§d! ❤[/arg][arg]§4 ❤ §f{player1}§c married §d§d{player2}§f§d! ❤[/arg][/args][/lang]"
+
+# Comando /casar-padre
+priest-marriage:
+  permission: "mfml.padre"
+  usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/casar-padre [jogador1] [jogador2][/arg][arg]§2 ✔ §aFormato: §f/casar-padre [jugador1] [jugador2][/arg][arg]§2 ✔ §aFormat: §f/marry-priest [player1] [player2][/arg][/args][/lang]"
+  same-player: "[lang]x[args][arg]§4 ❌ §cNão é possível casar a mesma pessoa.[/arg][arg]§4 ❌ §cNo es posible casar a la misma persona.[/arg][arg]§4 ❌ §cCannot marry the same person.[/arg][/args][/lang]"
+  player1-not-found: "[lang]x[args][arg]§4 ❌ §cJogador §f{player}§c não encontrado.[/arg][arg]§4 ❌ §cJugador §f{player}§c no encontrado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c not found.[/arg][/args][/lang]"
+  player2-not-found: "[lang]x[args][arg]§4 ❌ §cJogador §f{player}§c não encontrado.[/arg][arg]§4 ❌ §cJugador §f{player}§c no encontrado.[/arg][arg]§4 ❌ §cPlayer §f{player}§c not found.[/arg][/args][/lang]"
+  player1-already-married: "[lang]x[args][arg]§4 ❌ §f{player}§c já está casado.[/arg][arg]§4 ❌ §f{player}§c ya está casado.[/arg][arg]§4 ❌ §f{player}§c is already married.[/arg][/args][/lang]"
+  player2-already-married: "[lang]x[args][arg]§4 ❌ §f{player}§c já está casado.[/arg][arg]§4 ❌ §f{player}§c ya está casado.[/arg][arg]§4 ❌ §f{player}§c is already married.[/arg][/args][/lang]"
+
+  request-sent: "[lang]x[args][arg]§2 ✔ §aPedidos de casamento enviados aos jogadores![/arg][arg]§2 ✔ §aSolicitudes de matrimonio enviadas a los jugadores![/arg][arg]§2 ✔ §aMarriage requests sent to the players![/arg][/args][/lang]"
+  request-received: "[lang]x[args][arg]§6{priest}§e quer ser seu Padre em seu casamento com §f{player}§e!\n §7 ⏵ §cUse §f/aceitar-fm§c ou §f/recusar-fm\n §7 ⏵ §cpara responder.\n §d[/arg][arg]§6{priest}§e quiere ser su Padre en su matrimonio con §f{player}§e!\n §7 ⏵ §cUsa §f/aceitar-fm§c o §f/recusar-fm\n §7 ⏵ §cpara responder.\n §d[/arg][arg]§6{priest}§e wants to be your Priest for your marriage with §f{player}§e!\n §7 ⏵ §cUse §f/accept-fm§c or §f/deny-fm\n §7 ⏵ §cto respond.\n §d[/arg][/args][/lang]"
+
+  ceremony:
+    title: "[lang]x[args][arg]§d§l\n§4❤ §c§lCERIMÔNIA DE CASAMENTO §4❤\n§d§l[/arg][arg]§d§l\n§4❤ §c§lCEREMONIA DE MATRIMONIO §4❤\n§d§l[/arg][arg]§d§l\n§4❤ §c§lWEDDING CEREMONY §4❤\n§d§l[/arg][/args][/lang]"
+    welcome: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Sejam todos muito bem-vindos a esta cerimônia![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: ¡Sean todos muy bienvenidos a esta ceremonia![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Welcome, everyone, to this ceremony![/arg][/args][/lang]"
+    intro: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aqui para unir\n§6{priest}§f: Em sagrados laços de amor e compromisso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Estamos reunidos aquí para unir\n§6{priest}§f: En sagrados lazos de amor y compromiso.[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: We are gathered here to unite\n§6{priest}§f: In sacred bonds of love and commitment.[/arg][/args][/lang]"
+    vows1: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, você promete amar§f\n§6{priest}§f: E respeitar §d{player2} §fdurante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, ¿prometes amar§f\n§6{priest}§f: Y respetar a §d{player2} §fdurante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: §d{player1}§f, do you promise to love§f\n§6{priest}§f: And honor §d{player2} §fduring your entire stay in Brick Thorn?[/arg][/args][/lang]"
+    answer1: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§f{player1}§f: Prometo![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§f{player1}§f: ¡Prometo![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§f{player1}§f: I do![/arg][/args][/lang]"
+    vows2: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: E você, §d{player2}§f, promete amar§f\n§6{priest}§f: E respeitar §d{player1} §fdurante toda sua estadia em Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: ¿Y tú, §d{player2}§f, prometes amar§f\n§6{priest}§f: Y respetar a §d{player1} §fdurante toda tu estadía en Brick Thorn?[/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: And you, §d{player2}§f, do you promise to love§f\n§6{priest}§f: And honor §d{player1} §fduring your entire stay in Brick Thorn?[/arg][/args][/lang]"
+    answer2: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player1}§f: Prometo![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player1}§f: ¡Prometo![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§d{player1}§f: I do![/arg][/args][/lang]"
+    conclusion: "[lang]x[args][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Então, pelo poder a mim investido,\n§6{priest}§f: Eu vos declaro casados![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Entonces, por el poder a mí investido,\n§6{priest}§f: ¡Yo os declaro casados![/arg][arg]§fꐝꐕꐕ§e|ꐕꐕ§6{priest}§f: Then, by the power vested in me,\n§6{priest}§f: I now declare you married![/arg][/args][/lang]"
+    separation: "§d§l"
+  broadcast: "[lang]x[args][arg]§4 ❤ §f{player1}§f§c e §f{player2}§c se casaram![/arg][arg]§4 ❤ §f{player1}§f§c y §f{player2}§c se casaron![/arg][arg]§4 ❤ §f{player1}§f§c and §f{player2}§c got married![/arg][/args][/lang]"
+
+# Comando /aceitar
+accept:
+  no-pending: "[lang]x[args][arg]§4 ❌ §cVocê não tem nenhum pedido pendente.[/arg][arg]§4 ❌ §cNo tienes ninguna solicitud pendiente.[/arg][arg]§4 ❌ §cYou have no pending requests.[/arg][/args][/lang]"
+  player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador não encontrado.[/arg][arg]§4 ❌ §cJugador no encontrado.[/arg][arg]§4 ❌ §cPlayer not found.[/arg][/args][/lang]"
+
+# Comando /recusar
+reject:
+  no-pending: "[lang]x[args][arg]§4 ❌ §cVocê não tem nenhum pedido pendente.[/arg][arg]§4 ❌ §cNo tienes ninguna solicitud pendiente.[/arg][arg]§4 ❌ §cYou have no pending requests.[/arg][/args][/lang]"
+  marriage-rejected: "[lang]x[args][arg]§4 ❤ §cVocê recusou o pedido de casamento.[/arg][arg]§4 ❤ §cRechazaste la solicitud de matrimonio.[/arg][arg]§4 ❤ §cYou rejected the marriage proposal.[/arg][/args][/lang]"
+  marriage-rejected-sender: "[lang]x[args][arg]§4 ❤ §f{player}§c recusou seu pedido de casamento.[/arg][arg]§4 ❤ §f{player}§c rechazó tu solicitud de matrimonio.[/arg][arg]§4 ❤ §f{player}§c rejected your marriage proposal.[/arg][/args][/lang]"
+  priest-marriage-rejected: "[lang]x[args][arg]§4 ❤ §cVocê recusou o pedido de casamento.[/arg][arg]§4 ❤ §cRechazaste la solicitud de matrimonio.[/arg][arg]§4 ❤ §cYou rejected the marriage proposal.[/arg][/args][/lang]"
+  adoption-rejected: "[lang]x[args][arg]§4 ☻ §cVocê recusou o pedido de adoção.[/arg][arg]§4 ☻ §cRechazaste la solicitud de adopción.[/arg][arg]§4 ☻ §cYou rejected the adoption request.[/arg][/args][/lang]"
+  adoption-rejected-sender: "[lang]x[args][arg]§4 ☻ §f{player}§c recusou seu pedido de adoção.[/arg][arg]§4 ☻ §f{player}§c rechazó tu solicitud de adopción.[/arg][arg]§4 ☻ §f{player}§c rejected your adoption request.[/arg][/args][/lang]"
+
+# Comando /divorciar
+divorce:
+  not-married: "[lang]x[args][arg]§4 ❌ §cVocê não está casado.[/arg][arg]§4 ❌ §cNo estás casado.[/arg][arg]§4 ❌ §cYou are not married.[/arg][/args][/lang]"
+  success: "[lang]x[args][arg]§2 ❤ §aVocê se divorciou de §5{partner}.[/arg][arg]§2 ❤ §aTe divorciaste de §5{partner}.[/arg][arg]§2 ❤ §aYou divorced §5{partner}.[/arg][/args][/lang]"
+  target-message: "[lang]x[args][arg]§4 ❤ §f{player}§c se divorciou de você.[/arg][arg]§4 ❤ §f{player}§c se divorció de ti.[/arg][arg]§4 ❤ §f{player}§c divorced you.[/arg][/args][/lang]"
+  target-removed: "[lang]x[args][arg]§4 ❌ §cVocê foi removido da família.[/arg][arg]§4 ❌ §cFuiste removido de la familia.[/arg][arg]§4 ❌ §cYou were removed from the family.[/arg][/args][/lang]"
+
+# Comando /beijar
+kiss:
+  usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/beijar [jogador][/arg][arg]§2 ✔ §aFormato: §f/besar [jugador][/arg][arg]§2 ✔ §aFormat: §f/kiss [player][/arg][/args][/lang]"
+  cooldown: "[lang]x[args][arg]§4 ❤ §cAguarde {time}s para beijar novamente.[/arg][arg]§4 ❤ §cEspera {time}s para besar de nuevo.[/arg][arg]§4 ❤ §cWait {time}s to kiss again.[/arg][/args][/lang]"
+  player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador não encontrado.[/arg][arg]§4 ❌ §cJugador no encontrado.[/arg][arg]§4 ❌ §cPlayer not found.[/arg][/args][/lang]"
+  not-partner: "[lang]x[args][arg]§4 ❤ §cVocê só pode beijar seu cônjuge.[/arg][arg]§4 ❤ §cSolo puedes besar a tu cónyuge.[/arg][arg]§4 ❤ §cYou can only kiss your spouse.[/arg][/args][/lang]"
+  success: "[lang]x[args][arg]§4 ❤ §cVocê beijou §f{player}§a![/arg][arg]§4 ❤ §cBesaste a §f{player}§a![/arg][arg]§4 ❤ §cYou kissed §f{player}§a![/arg][/args][/lang]"
+  target-message: "[lang]x[args][arg]§4 ❤ §c§f{player}§d beijou você![/arg][arg]§4 ❤ §c§f{player}§d te besó![/arg][arg]§4 ❤ §c§f{player}§d kissed you![/arg][/args][/lang]"
+
+# Comando /adotar
+adoption:
+  usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/adotar [jogador][/arg][arg]§2 ✔ §aFormato: §f/adoptar [jugador][/arg][arg]§2 ✔ §aFormat: §f/adopt [player][/arg][/args][/lang]"
+  cannot-adopt-yourself: "[lang]x[args][arg]§4 ☻ §cVocê não pode adotar a si mesmo.[/arg][arg]§4 ☻ §cNo puedes adoptarte a ti mismo.[/arg][arg]§4 ☻ §cYou cannot adopt yourself.[/arg][/args][/lang]"
+  need-family: "[lang]x[args][arg]§4 ☻ §cVocê precisa estar em uma família para adotar.[/arg][arg]§4 ☻ §cNecesitas estar en una familia para adoptar.[/arg][arg]§4 ☻ §cYou need to be in a family to adopt.[/arg][/args][/lang]"
+
+  request-sent: "[lang]x[args][arg]§2 ✔ §aPedido de adoção enviado para §f{player}§a![/arg][arg]§2 ✔ §aSolicitud de adopción enviada a §f{player}§a![/arg][arg]§2 ✔ §aAdoption request sent to §f{player}§a![/arg][/args][/lang]"
+  request-received: "[lang]x[args][arg]§2===================\n§2☻ §f{player}§a quer te adotar!\n §7 ⏵ §aUse §f/aceitar ou\n §7 ⏵ §f/recusar §apara responder.\n§2===================[/arg][arg]§2===================\n§2☻ §f{player}§a quiere adoptarte!\n §7 ⏵ §aUsa §f/aceitar o\n §7 ⏵ §f/recusar §apara responder.\n§2===================[/arg][arg]§2===================\n§2☻ §f{player}§a wants to adopt you!\n §7 ⏵ §aUse §f/accept or\n §7 ⏵ §f/deny §ato respond.\n§2===================[/arg][/args][/lang]"
+
+  accepted: "[lang]x[args][arg]§2 ☻ §aVocê foi adotado por §f{player}§a![/arg][arg]§2 ☻ §aFuiste adoptado por §f{player}§a![/arg][arg]§2 ☻ §aYou were adopted by §f{player}§a![/arg][/args][/lang]"
+  adopter-message: "[lang]x[args][arg]§2 ☻ §aVocê adotou §f{player}§a![/arg][arg]§2 ☻ §aAdoptaste a §f{player}§a![/arg][arg]§2 ☻ §aYou adopted §f{player}§a![/arg][/args][/lang]"
+  broadcast: "[lang]x[args][arg]§2☻ §r§f{player}§a foi adotado por §f{adopter}§a![/arg][arg]§2☻ §r§f{player}§a fue adoptado por §f{adopter}§a![/arg][arg]§2☻ §r§f{player}§a was adopted by §f{adopter}§a![/arg][/args][/lang]"
+
+# Comando /deserdar
+disown:
+  usage: "[lang]x[args][arg]§2 ✔ §aFormato: §f/deserdar [jogador][/arg][arg]§2 ✔ §aFormato: §f/desheredar [jugador][/arg][arg]§2 ✔ §aFormat: §f/disown [player][/arg][/args][/lang]"
+  player-not-found: "[lang]x[args][arg]§4 ❌ §cJogador não encontrado.[/arg][arg]§4 ❌ §cJugador no encontrado.[/arg][arg]§4 ❌ §cPlayer not found.[/arg][/args][/lang]"
+  not-your-child: "[lang]x[args][arg]§4 ☻ §f{player}§c não é seu filho.[/arg][arg]§4 ☻ §f{player}§c no es tu hijo.[/arg][arg]§4 ☻ §f{player}§c is not your child.[/arg][/args][/lang]"
+
+  success: "[lang]x[args][arg]§2 ☻ §aVocê deserdou §f{player}§a.[/arg][arg]§2 ☻ §aDesheredaste a §f{player}§a.[/arg][arg]§2 ☻ §aYou disowned §f{player}§a.[/arg][/args][/lang]"
+  target-message: "[lang]x[args][arg]§4 ☻ §f{player}§c deserdou você.[/arg][arg]§4 ☻ §f{player}§c te desheredó.[/arg][arg]§4 ☻ §f{player}§c disowned you.[/arg][/args][/lang]"
+  broadcast: "[lang]x[args][arg]§4 ☻ §f{player}§c deserdou §f{target}§c.[/arg][arg]§4 ☻ §f{player}§c desheredó a §f{target}§c.[/arg][arg]§4 ☻ §f{player}§c disowned §f{target}§c.[/arg][/args][/lang]"
+
+# Comando /myfml
+myfml:
+  help-line1: "[lang]x[args][arg]§d=== MyFamilyMyLife§8 - §7Ajuda ===[/arg][arg]§d=== MyFamilyMyLife§8 - §7Ayuda ===[/arg][arg]§d=== MyFamilyMyLife§8 - §7Help ===[/arg][/args][/lang]"
+  help-line2: "[lang]x[args][arg]§7 ⏵ §f/myfml log§8 - §7Ativar/Desativar logs[/arg][arg]§7 ⏵ §f/myfml log§8 - §7Activar/Desactivar logs[/arg][arg]§7 ⏵ §f/myfml log§8 - §7Enable/Disable logs[/arg][/args][/lang]"
+  help-line3: "[lang]x[args][arg]§7 ⏵ §f/myfml reset all§8 - §7Resetar todos os dados §8[ADMIN][/arg][arg]§7 ⏵ §f/myfml reset all§8 - §7Resetear todos los datos §8[ADMIN][/arg][arg]§7 ⏵ §f/myfml reset all§8 - §7Reset all data §8[ADMIN][/arg][/args][/lang]"
+
+  log:
+    status-header: "[lang]x[args][arg]§d=== Log Status ===\n§dStatus: {status}[/arg][arg]§d=== Estado del Log ===\n§dEstado: {status}[/arg][arg]§d=== Log Status ===\n§dStatus: {status}[/arg][/args][/lang]"
+    status-on: "[lang]x[args][arg]§2 ✔ §aLIGADO[/arg][arg]§2 ✔ §aACTIVADO[/arg][arg]§2 ✔ §aENABLED[/arg][/args][/lang]"
+    status-off: "[lang]x[args][arg]§4 ❌ §cDESLIGADO[/arg][arg]§4 ❌ §cDESACTIVADO[/arg][arg]§4 ❌ §cDISABLED[/arg][/args][/lang]"
+    on-help: "[lang]x[args][arg]§7 ⏵ §f/myfml log on§8 - §7Ligar logs[/arg][arg]§7 ⏵ §f/myfml log on§8 - §7Activar logs[/arg][arg]§7 ⏵ §f/myfml log on§8 - §7Enable logs[/arg][/args][/lang]"
+    off-help: "[lang]x[args][arg]§7 ⏵ §f/myfml log off§8 - §7Desligar logs[/arg][arg]§7 ⏵ §f/myfml log off§8 - §7Desactivar logs[/arg][arg]§7 ⏵ §f/myfml log off§8 - §7Disable logs[/arg][/args][/lang]"
+    toggle-help: "[lang]x[args][arg]§7 ⏵ §f/myfml log toggle§8 - §7Alternar[/arg][arg]§7 ⏵ §f/myfml log toggle§8 - §7Alternar[/arg][arg]§7 ⏵ §f/myfml log toggle§8 - §7Toggle[/arg][/args][/lang]"
+    already-on: "[lang]x[args][arg]§4 ❌ §cOs logs já estão ligados.[/arg][arg]§4 ❌ §cLos logs ya están activados.[/arg][arg]§4 ❌ §cLogs are already enabled.[/arg][/args][/lang]"
+    turned-on: "[lang]x[args][arg]§2 ✔ §aLogs §aLIGADOS! Você receberá logs do plugin.[/arg][arg]§2 ✔ §aLogs §aACTIVADOS! Recibirás logs del plugin.[/arg][arg]§2 ✔ §aLogs §aENABLED! You will receive plugin logs.[/arg][/args][/lang]"
+    already-off: "[lang]x[args][arg]§4 ❌ §cOs logs já estão desligados.[/arg][arg]§4 ❌ §cLos logs ya están desactivados.[/arg][arg]§4 ❌ §cLogs are already disabled.[/arg][/args][/lang]"
+    turned-off: "[lang]x[args][arg]§4 ❌ §cLogs §cDESLIGADOS. Você não receberá mais logs do plugin.[/arg][arg]§4 ❌ §cLogs §cDESACTIVADOS. No recibirás más logs del plugin.[/arg][arg]§4 ❌ §cLogs §cDISABLED. You will no longer receive plugin logs.[/arg][/args][/lang]"
+    toggled-on: "[lang]x[args][arg]§2 ✔ §aLogs §aLIGADOS![/arg][arg]§2 ✔ §aLogs §aACTIVADOS![/arg][arg]§2 ✔ §aLogs §aENABLED![/arg][/args][/lang]"
+    toggled-off: "[lang]x[args][arg]§4 ❌ §cLogs §cDESLIGADOS.[/arg][arg]§4 ❌ §cLogs §cDESACTIVADOS.[/arg][arg]§4 ❌ §cLogs §cDISABLED.[/arg][/args][/lang]"
+    usage: "[lang]x[args][arg]§4 ❌ §cFormato: §f/myfml log [on|off|toggle][/arg][arg]§4 ❌ §cFormato: §f/myfml log [on|off|toggle][/arg][arg]§4 ❌ §cFormat: §f/myfml log [on|off|toggle][/arg][/args][/lang]"
+
+  reset:
+    usage: "[lang]x[args][arg]§4 ❌ §cFormato: §f/myfml reset all[/arg][arg]§4 ❌ §cFormato: §f/myfml reset all[/arg][arg]§4 ❌ §cFormat: §f/myfml reset all[/arg][/args][/lang]"
+    warning: "[lang]x[args][arg]§4 ⚠ §cRESETANDO TODOS OS DADOS DO PLUGIN...[/arg][arg]§4 ⚠ §cRESETEANDO TODOS LOS DATOS DEL PLUGIN...[/arg][arg]§4 ⚠ §cRESETTING ALL PLUGIN DATA...[/arg][/args][/lang]"
+    success: "[lang]x[args][arg]§2 ✔ §aTodos os dados foram deletados![/arg][arg]§2 ✔ §aTodos los datos fueron eliminados![/arg][arg]§2 ✔ §aAll data has been deleted![/arg][/args][/lang]"
+
+# Mensagens de Plugin
+plugin:
+  startup: "[lang]x[args][arg]§d§l[MFML] Plugin Iniciado com sucesso!! (Versão 1.21)[/arg][arg]§d§l[MFML] Plugin iniciado con éxito!! (Versión 1.21)[/arg][arg]§d§l[MFML] Plugin started successfully!! (Version 1.21)[/arg][/args][/lang]"
+  command-registered: "[lang]x[args][arg]§2 ✔ §aComando /{command} registrado com sucesso![/arg][arg]§2 ✔ §aComando /{command} registrado con éxito![/arg][arg]§2 ✔ §aCommand /{command} registered successfully![/arg][/args][/lang]"
+  command-not-found: "[lang]x[args][arg]§4 ❌ §cERRO: Comando /{command} não encontrado no plugin.yml.[/arg][arg]§4 ❌ §cERROR: Comando /{command} no encontrado en plugin.yml.[/arg][arg]§4 ❌ §cERROR: Command /{command} not found in plugin.yml.[/arg][/args][/lang]"
+
+  datamanager:
+    folder-created: "[lang]x[args][arg]Pasta do plugin criada.[/arg][arg]Carpeta del plugin creada.[/arg][arg]Plugin folder created.[/arg][/args][/lang]"
+    file-created: "[lang]x[args][arg]Arquivo families.yml criado com sucesso![/arg][arg]Archivo families.yml creado con éxito![/arg][arg]File families.yml created successfully![/arg][/args][/lang]"
+    file-error: "[lang]x[args][arg]Não foi possível criar o arquivo families.yml.[/arg][arg]No fue posible crear el archivo families.yml.[/arg][arg]Could not create families.yml file.[/arg][/args][/lang]"
+    save-error: "[lang]x[args][arg]Não foi possível salvar families.yml.[/arg][arg]No fue posible guardar families.yml.[/arg][arg]Could not save families.yml.[/arg][/args][/lang]"
+    reloading: "[lang]x[args][arg]Recarregando families.yml do disco...[/arg][arg]Recargando families.yml desde el disco...[/arg][arg]Reloading families.yml from disk...[/arg][/args][/lang]"
+    reloaded: "[lang]x[args][arg]Dados recarregados com sucesso![/arg][arg]Datos recargados con éxito![/arg][arg]Data reloaded successfully![/arg][/args][/lang]"
+
+# Seção de Logs do Console
+logger:
+  command-start: "========== COMANDO =========="
+  command-player: "[lang]x[args][arg]Player: §f{player}§a[/arg][arg]Jugador: §f{player}§a[/arg][arg]Player: §f{player}§a[/arg][/args][/lang]"
+  command-name: "[lang]x[args][arg]Comando: /{command}[/arg][arg]Comando: /{command}[/arg][arg]Command: /{command}[/arg][/args][/lang]"
+  command-args: "[lang]x[args][arg]Args: {args}[/arg][arg]Args: {args}[/arg][arg]Args: {args}[/arg][/args][/lang]"
+  command-end: "=============================="
+  status-on: "[lang]x[args][arg]§2 ✔ §aLIGADO[/arg][arg]§2 ✔ §aACTIVADO[/arg][arg]§2 ✔ §aENABLED[/arg][/args][/lang]"
+  status-off: "[lang]x[args][arg]§4 ❌ §cDESLIGADO[/arg][arg]§4 ❌ §cDESACTIVADO[/arg][arg]§4 ❌ §cDISABLED[/arg][/args][/lang]"

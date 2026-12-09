@@ -1,143 +1,234 @@
 package net.iagodorea.myFamilyMyLife;
 
-import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.configuration.file.YamlConfiguration;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Logger;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 public class DataManager {
+   private final MyFamilyMyLife plugin;
+   private File file;
+   private FileConfiguration config;
 
-    private final MyFamilyMyLife plugin;
-    private File file;
-    private FileConfiguration config;
+   public DataManager(MyFamilyMyLife plugin) {
+      this.plugin = plugin;
+      this.loadFile();
+   }
 
-    public DataManager(MyFamilyMyLife plugin) {
-        this.plugin = plugin;
-        loadFile();
-    }
-
-    public void loadFile() {
-
-        file = new File(plugin.getDataFolder(), "families.yml");
-
-        if (!file.exists()) {
-            try {
-
-                if (file.getParentFile().mkdirs()) {
-                    plugin.getLogger().info("Pasta do plugin criada.");
-                }
-
-                if (file.createNewFile()) {
-                    plugin.getLogger().info("Arquivo families.yml criado com sucesso!");
-                }
-            } catch (IOException e) {
-                plugin.getLogger().severe("Não foi possível criar o arquivo families.yml!");
-                e.printStackTrace();
+   public void loadFile() {
+      this.file = new File(this.plugin.getDataFolder(), "families.yml");
+      if (!this.file.exists()) {
+         try {
+            if (this.file.getParentFile().mkdirs()) {
+               this.plugin.getLogger().info("Pasta do plugin criada.");
             }
-        }
 
-
-        config = YamlConfiguration.loadConfiguration(file);
-    }
-
-    public void saveConfig() {
-        try {
-            config.save(file);
-        } catch (IOException e) {
-            plugin.getLogger().severe("Não foi possível salvar families.yml!");
+            if (this.file.createNewFile()) {
+               this.plugin.getLogger().info("Arquivo families.yml criado com sucesso!");
+            }
+         } catch (IOException e) {
+            this.plugin.getLogger().severe("Não foi possível criar o arquivo families.yml!");
             e.printStackTrace();
-        }
-    }
+         }
+      }
 
+      this.reloadFromDisk();
+   }
 
+   private void reloadFromDisk() {
+      this.plugin.getLogger().info("[DataManager] reloadFromDisk() - Carregando families.yml do arquivo...");
+      this.config = YamlConfiguration.loadConfiguration(this.file);
+      this.plugin.getLogger().info("[DataManager] reloadFromDisk() - ✓ Arquivo carregado em memória");
+   }
 
-    public void createFamily(String familyName, UUID leader) {
-        config.set("families." + familyName + ".leader", leader.toString());
-        List<String> members = new ArrayList<>();
-        members.add(leader.toString());
-        config.set("families." + familyName + ".members", members);
-        setPlayerFamily(leader, familyName);
-        saveConfig();
-    }
+   public void saveConfig() {
+      try {
+         this.config.save(this.file);
+         this.reloadFromDisk();
+      } catch (IOException e) {
+         this.plugin.getLogger().severe("Não foi possível salvar families.yml!");
+         e.printStackTrace();
+      }
 
-    public boolean familyExists(String name) {
-        return config.contains("families." + name);
-    }
+   }
 
-    public List<String> getFamilyMembers(String familyName) {
-        return config.getStringList("families." + familyName + ".members");
-    }
+   public void createFamily(String familyName, UUID leader) {
+      this.config.set("families." + familyName + ".leader", leader.toString());
+      List<String> members = new ArrayList();
+      members.add(leader.toString());
+      this.config.set("families." + familyName + ".members", members);
+      this.setPlayerFamily(leader, familyName);
+      this.saveConfig();
+   }
 
+   public boolean familyExists(String name) {
+      return this.config.contains("families." + name);
+   }
 
-    public void setPlayerFamily(UUID player, String familyName) {
-        config.set("players." + player + ".family", familyName);
-        if (familyName != null) {
-            List<String> members = config.getStringList("families." + familyName + ".members");
-            if (!members.contains(player.toString())) {
-                members.add(player.toString());
-                config.set("families." + familyName + ".members", members);
-            }
-        }
-        saveConfig();
-    }
+   public List<String> getFamilyMembers(String familyName) {
+      return this.config.getStringList("families." + familyName + ".members");
+   }
 
-    public String getPlayerFamily(UUID player) {
-        return config.getString("players." + player + ".family");
-    }
+   public String getFamilyLeader(String familyName) {
+      return this.config.getString("families." + familyName + ".leader");
+   }
 
-    public void setPartner(UUID player1, UUID player2) {
-        config.set("players." + player1 + ".partner", player2 == null ? null : player2.toString());
-        if (player2 != null) {
-            config.set("players." + player2 + ".partner", player1 == null ? null : player1.toString());
-        }
-        saveConfig();
-    }
+   public void addFamilyMember(String familyName, UUID player) {
+      List<String> members = this.config.getStringList("families." + familyName + ".members");
+      if (!members.contains(player.toString())) {
+         members.add(player.toString());
+         this.config.set("families." + familyName + ".members", members);
+      }
 
-    public UUID getPartner(UUID player) {
-        String s = config.getString("players." + player + ".partner");
-        try {
-            return s == null ? null : UUID.fromString(s);
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
-    }
+      this.setPlayerFamily(player, familyName);
+   }
 
-    public void addChild(UUID parent, UUID child) {
-        List<String> children = config.getStringList("players." + parent + ".children");
-        if (!children.contains(child.toString())) {
-            children.add(child.toString());
-            config.set("players." + parent + ".children", children);
-        }
+   public void setPlayerFamily(UUID player, String familyName) {
+      this.config.set("players." + String.valueOf(player) + ".family", familyName);
+      if (familyName != null) {
+         List<String> members = this.config.getStringList("families." + familyName + ".members");
+         if (!members.contains(player.toString())) {
+            members.add(player.toString());
+            this.config.set("families." + familyName + ".members", members);
+         }
+      }
 
-        List<String> parents = config.getStringList("players." + child + ".parents");
-        if (!parents.contains(parent.toString())) {
-            parents.add(parent.toString());
-            config.set("players." + child + ".parents", parents);
-        }
+      this.saveConfig();
+   }
 
-        saveConfig();
-    }
+   public String getPlayerFamily(UUID player) {
+      String family = this.config.getString("players." + String.valueOf(player) + ".family");
+      if (family != null && !this.familyExists(family)) {
+         this.config.set("players." + String.valueOf(player) + ".family", (Object)null);
+         this.saveConfig();
+         return null;
+      } else {
+         return family;
+      }
+   }
 
-    public List<String> getChildren(UUID player) {
-        return config.getStringList("players." + player + ".children");
-    }
+   public void setPartner(UUID player1, UUID player2) {
+      Logger var10000 = this.plugin.getLogger();
+      String var10001 = String.valueOf(player1);
+      var10000.info("[DataManager] setPartner INIT: " + var10001 + " <-> " + String.valueOf(player2));
+      this.config.set("players." + String.valueOf(player1) + ".partner", player2 == null ? null : player2.toString());
+      if (player2 != null) {
+         this.config.set("players." + String.valueOf(player2) + ".partner", player1 == null ? null : player1.toString());
+      }
 
-    public List<String> getParents(UUID player) {
-        return config.getStringList("players." + player + ".parents");
-    }
+      this.saveConfig();
+      this.plugin.getLogger().info("[DataManager] setPartner DONE: Ambas as direções configuradas");
+   }
 
+   public UUID getPartner(UUID player) {
+      this.reloadFromDisk();
+      String s = this.config.getString("players." + String.valueOf(player) + ".partner");
+      Logger var10000 = this.plugin.getLogger();
+      String var10001 = String.valueOf(player);
+      var10000.info("[DataManager] getPartner(" + var10001 + "): " + s);
 
-    public void setPlayerLanguage(UUID player, String language) {
-        config.set("players." + player + ".language", language);
-        saveConfig();
-    }
+      try {
+         UUID partner = s == null ? null : UUID.fromString(s);
+         if (partner != null) {
+            this.plugin.getLogger().info("[DataManager] ✓ Parceiro encontrado: " + String.valueOf(partner));
+         } else {
+            this.plugin.getLogger().info("[DataManager] ✗ Nenhum parceiro encontrado para: " + String.valueOf(player));
+         }
 
-    public String getPlayerLanguage(UUID player) {
-        String lang = config.getString("players." + player + ".language");
-        return lang != null ? lang : "pt";
-    }
+         return partner;
+      } catch (IllegalArgumentException var4) {
+         this.plugin.getLogger().warning("[DataManager] Erro ao processar UUID do parceiro: " + s);
+         return null;
+      }
+   }
+
+   public void addChild(UUID parent, UUID child) {
+      List<String> children = this.config.getStringList("players." + String.valueOf(parent) + ".children");
+      if (!children.contains(child.toString())) {
+         children.add(child.toString());
+         this.config.set("players." + String.valueOf(parent) + ".children", children);
+      }
+
+      List<String> parents = this.config.getStringList("players." + String.valueOf(child) + ".parents");
+      if (!parents.contains(parent.toString())) {
+         parents.add(parent.toString());
+         this.config.set("players." + String.valueOf(child) + ".parents", parents);
+      }
+
+      this.saveConfig();
+   }
+
+   public List<String> getChildren(UUID player) {
+      return this.config.getStringList("players." + String.valueOf(player) + ".children");
+   }
+
+   public List<String> getParents(UUID player) {
+      return this.config.getStringList("players." + String.valueOf(player) + ".parents");
+   }
+
+   public void removeChild(UUID parent, UUID child) {
+      List<String> children = this.config.getStringList("players." + String.valueOf(parent) + ".children");
+      children.remove(child.toString());
+      this.config.set("players." + String.valueOf(parent) + ".children", children);
+      List<String> parents = this.config.getStringList("players." + String.valueOf(child) + ".parents");
+      parents.remove(parent.toString());
+      this.config.set("players." + String.valueOf(child) + ".parents", parents);
+      String childFamily = this.getPlayerFamily(child);
+      if (childFamily != null) {
+         List<String> members = this.config.getStringList("families." + childFamily + ".members");
+         members.remove(child.toString());
+         this.config.set("families." + childFamily + ".members", members);
+         this.config.set("players." + String.valueOf(child) + ".family", (Object)null);
+      }
+
+      this.saveConfig();
+   }
+
+   public void reloadData() {
+      this.plugin.getLogger().info("[DataManager] reloadData() - Recarregando families.yml do disco...");
+      this.reloadFromDisk();
+      this.plugin.getLogger().info("[DataManager] reloadData() - Dados recarregados com sucesso!");
+   }
+
+   public void deleteFamilyMember(UUID player) {
+      String family = this.getPlayerFamily(player);
+      if (family != null) {
+         List<String> members = this.config.getStringList("families." + family + ".members");
+         members.remove(player.toString());
+         this.config.set("families." + family + ".members", members);
+         this.config.set("players." + String.valueOf(player) + ".family", (Object)null);
+         this.saveConfig();
+      }
+
+   }
+
+   public void deleteFamily(String familyName) {
+      for(String memberUUID : this.getFamilyMembers(familyName)) {
+         this.config.set("players." + memberUUID + ".family", (Object)null);
+      }
+
+      this.config.set("families." + familyName, (Object)null);
+      this.saveConfig();
+   }
+
+   public void resetAllData() {
+      this.plugin.getLogger().warning("RESETANDO TODOS OS DADOS DO PLUGIN!");
+
+      try {
+         this.file.delete();
+         this.plugin.getLogger().info("Arquivo families.yml deletado!");
+         this.file.createNewFile();
+         this.plugin.getLogger().info("Novo arquivo families.yml criado!");
+         this.config = YamlConfiguration.loadConfiguration(this.file);
+         this.saveConfig();
+      } catch (IOException e) {
+         this.plugin.getLogger().severe("Erro ao resetar dados!");
+         e.printStackTrace();
+      }
+
+   }
 }

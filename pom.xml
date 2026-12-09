@@ -6,7 +6,7 @@
 
     <groupId>net.iagodorea</groupId>
     <artifactId>myfamilymylife</artifactId>
-    <version>1.6.4</version>
+    <version>1.21.8</version>
     <packaging>jar</packaging>
 
     <name>myfamilymylife</name>
@@ -55,6 +55,11 @@
             <id>spigotmc-repo</id>
             <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
         </repository>
+        <repository>
+            <id>diogotc-repository-releases</id>
+            <name>Diogo Correia's Releases Repository</name>
+            <url>https://repo.diogotc.com/releases</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -62,6 +67,18 @@
             <groupId>org.spigotmc</groupId>
             <artifactId>spigot-api</artifactId>
             <version>1.21.8-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.rexcantor64.triton</groupId>
+            <artifactId>triton-api</artifactId>
+            <version>3.11.2</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.kyori</groupId>
+            <artifactId>adventure-api</artifactId>
+            <version>4.25.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

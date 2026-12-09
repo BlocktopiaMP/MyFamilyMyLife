@@ -1,0 +1,46 @@
+name: MyFamilyMyLife
+version: 1.21.8
+main: net.iagodorea.myFamilyMyLife.MyFamilyMyLife
+api-version: 1.21
+authors: [Iago Dorea]
+
+commands:
+  f:
+    description: Comandos de família
+    usage: /f [criar|listar] [args]
+    aliases: [familia, family, tree]
+    
+  casar:
+    description: Pedir em casamento ou realizar casamento (admin)
+    usage: /casar <jogador>
+    aliases: [marry]
+    
+  beijar:
+    description: Beijar outro jogador
+    usage: /beijar <jogador>
+    aliases: [kiss, besar]
+    
+  adotar:
+    description: Adotar um filho
+    usage: /adotar <jogador>
+    aliases: [adopt, adoptar]
+    
+  divorciar:
+    description: Divorciar do parceiro atual
+    usage: /divorciar
+    aliases: [divorce]
+    
+  deserdar:
+    description: Deserdar uma pessoa
+    usage: /deserdar <jogador>
+    aliases: [abandonar]
+    
+  aceitar:
+    description: Aceitar pedidos pendentes
+    usage: /aceitar
+    aliases: [accept, aceptar]
+
+permissions:
+  mfml.admin:
+    description: Permissão para forçar casamentos e gerenciar tudo
+    default: op

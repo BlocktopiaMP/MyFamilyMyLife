@@ -1,94 +1,133 @@
 package net.iagodorea.myFamilyMyLife;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class TabCompleteHandler implements TabCompleter {
+   private final MyFamilyMyLife plugin;
 
-    private final MyFamilyMyLife plugin;
+   public TabCompleteHandler(MyFamilyMyLife plugin) {
+      this.plugin = plugin;
+   }
 
-    public TabCompleteHandler(MyFamilyMyLife plugin) {
-        this.plugin = plugin;
-    }
-
-    @Override
-    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!(sender instanceof Player)) return new ArrayList<>();
-        Player p = (Player) sender;
-
-        List<String> completions = new ArrayList<>();
-
-
-        if (command.getName().equalsIgnoreCase("familia")) {
+   public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+      if (!(sender instanceof Player p)) {
+         return new ArrayList();
+      } else {
+         List<String> completions = new ArrayList();
+         if (command.getName().equalsIgnoreCase("f")) {
             if (args.length == 1) {
-                completions.add("criar");
-                completions.add("listar");
-                completions.add("create");
-                completions.add("list");
-                return completions;
-            } else if (args.length == 2) {
-                if (args[0].equalsIgnoreCase("listar") || args[0].equalsIgnoreCase("list")) {
-                    completions.add("<nome_familia>");
-                } else if (args[0].equalsIgnoreCase("criar") || args[0].equalsIgnoreCase("create")) {
-                    completions.add("<novo_nome>");
-                }
-                return completions;
+               completions.add("criar");
+               completions.add("listar");
+               completions.add("adicionar");
+               completions.add("desfazer");
+               completions.add("reload");
+               return completions;
             }
-        }
 
-        if (command.getName().equalsIgnoreCase("casar") || command.getName().equalsIgnoreCase("marry")) {
+            if (args.length == 2) {
+               if (args[0].equalsIgnoreCase("listar")) {
+                  completions.add("<nome_familia>");
+               } else if (args[0].equalsIgnoreCase("criar")) {
+                  completions.add("<novo_nome>");
+               } else if (args[0].equalsIgnoreCase("adicionar")) {
+                  for(Player online : Bukkit.getOnlinePlayers()) {
+                     if (!online.equals(p)) {
+                        String playerFamily = this.plugin.getDataManager().getPlayerFamily(online.getUniqueId());
+                        if (playerFamily == null) {
+                           completions.add(online.getName());
+                        }
+                     }
+                  }
+               }
+
+               return completions;
+            }
+         }
+
+         if (command.getName().equalsIgnoreCase("casar")) {
             if (args.length == 1) {
-                for (Player online : Bukkit.getOnlinePlayers()) {
-                    if (!online.equals(p)) {
-                        completions.add(online.getName());
-                    }
-                }
-                return completions;
-            } else if (args.length == 2 && p.hasPermission("mfml.admin")) {
-                for (Player online : Bukkit.getOnlinePlayers()) {
-                    completions.add(online.getName());
-                }
-                return completions;
-            }
-        }
+               for(Player online : Bukkit.getOnlinePlayers()) {
+                  if (!online.equals(p)) {
+                     completions.add(online.getName());
+                  }
+               }
 
-        if (command.getName().equalsIgnoreCase("adotar") || command.getName().equalsIgnoreCase("adopt") || command.getName().equalsIgnoreCase("adoptar")) {
-            if (args.length == 1) {
-                for (Player online : Bukkit.getOnlinePlayers()) {
-                    if (!online.equals(p)) {
-                        completions.add(online.getName());
-                    }
-                }
-                return completions;
+               return completions;
             }
-        }
 
-        if (command.getName().equalsIgnoreCase("beijar") || command.getName().equalsIgnoreCase("kiss") || command.getName().equalsIgnoreCase("besar")) {
-            if (args.length == 1) {
-                for (Player online : Bukkit.getOnlinePlayers()) {
-                    if (!online.equals(p)) {
-                        completions.add(online.getName());
-                    }
-                }
-                return completions;
+            if (args.length == 2 && p.hasPermission("mfml.admin")) {
+               for(Player online : Bukkit.getOnlinePlayers()) {
+                  completions.add(online.getName());
+               }
+
+               return completions;
             }
-        }
+         }
 
-        if (command.getName().equalsIgnoreCase("lang") || alias.equalsIgnoreCase("language") || alias.equalsIgnoreCase("idioma")) {
-            if (args.length == 1) {
-                completions.add("pt");
-                completions.add("en");
-                completions.add("es");
-                return completions;
+         if (command.getName().equalsIgnoreCase("adotar") && args.length == 1) {
+            for(Player online : Bukkit.getOnlinePlayers()) {
+               if (!online.equals(p)) {
+                  completions.add(online.getName());
+               }
             }
-        }
 
-        return completions;
-    }
+            return completions;
+         } else if (command.getName().equalsIgnoreCase("beijar") && args.length == 1) {
+            for(Player online : Bukkit.getOnlinePlayers()) {
+               if (!online.equals(p)) {
+                  completions.add(online.getName());
+               }
+            }
+
+            return completions;
+         } else if (command.getName().equalsIgnoreCase("deserdar") && args.length == 1) {
+            for(String childUUID : this.plugin.getDataManager().getChildren(p.getUniqueId())) {
+               Player child = Bukkit.getPlayer(UUID.fromString(childUUID));
+               if (child != null) {
+                  completions.add(child.getName());
+               }
+            }
+
+            return completions;
+         } else if (command.getName().equalsIgnoreCase("casar-padre") && p.hasPermission("mfml.padre") && (args.length == 1 || args.length == 2)) {
+            for(Player online : Bukkit.getOnlinePlayers()) {
+               completions.add(online.getName());
+            }
+
+            return completions;
+         } else {
+            if (command.getName().equalsIgnoreCase("myfml")) {
+               if (args.length == 1) {
+                  completions.add("log");
+                  if (p.hasPermission("mfml.admin")) {
+                     completions.add("reset");
+                  }
+
+                  return completions;
+               }
+
+               if (args.length == 2) {
+                  if (args[0].equalsIgnoreCase("log")) {
+                     completions.add("on");
+                     completions.add("off");
+                     completions.add("toggle");
+                  } else if (args[0].equalsIgnoreCase("reset") && p.hasPermission("mfml.admin")) {
+                     completions.add("all");
+                  }
+
+                  return completions;
+               }
+            }
+
+            return completions;
+         }
+      }
+   }
 }
