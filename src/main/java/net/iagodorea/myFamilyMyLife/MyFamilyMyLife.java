@@ -3,7 +3,7 @@ package net.iagodorea.myFamilyMyLife;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MyFamilyMyLife extends JavaPlugin {
+public final class MyFamilyMyLife extends JavaPlugin implements org.bukkit.event.Listener {
    private DataManager dataManager;
    private MessageManager messageManager;
    private InteractListener interactListener;
@@ -19,6 +19,8 @@ public final class MyFamilyMyLife extends JavaPlugin {
          getServer().getPluginManager().disablePlugin(this);
          return;
       }
+      getServer().getPluginManager().registerEvents(this, this);
+      getServer().getOnlinePlayers().forEach(dataManager::rememberName);
       FamilyAdminCommand admin = new FamilyAdminCommand(this);
       getCommand("familiaadmin").setExecutor(admin);
       getCommand("familiaadmin").setTabCompleter(admin);
@@ -60,6 +62,11 @@ public final class MyFamilyMyLife extends JavaPlugin {
       }
 
       Bukkit.getConsoleSender().sendMessage(this.messageManager.get("plugin.startup"));
+   }
+
+   @org.bukkit.event.EventHandler
+   public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+      dataManager.rememberName(event.getPlayer());
    }
 
    public void onDisable() {

@@ -271,6 +271,19 @@ public class DataManager {
       saveConfig();
    }
 
+   public void rememberName(org.bukkit.entity.Player player) {
+      String path = "players." + player.getUniqueId() + ".name";
+      if (!player.getName().equals(config.getString(path))) {
+         config.set(path, player.getName());
+         saveConfig();
+      }
+   }
+
+   public String knownName(org.bukkit.OfflinePlayer player) {
+      String current = player.getName();
+      return current != null ? current : config.getString("players." + player.getUniqueId() + ".name");
+   }
+
    public void setPlayerLanguage(UUID player, String language) {
       config.set("players." + player + ".language", language);
       saveConfig();

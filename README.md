@@ -106,9 +106,10 @@ para YAML. Para restaurar um backup: pare o servidor, arquive os dados atuais, c
 
 ## Membros offline e moderacao
 
-- `/f remover <nome|uuid>`: o lider remove um membro da propria familia, online ou offline; nao remove a si mesmo.
-- `/deserdar <nome|uuid>`: tambem funciona offline, usando os filhos ja registrados.
-- Se o servidor nao tiver mais o nome no cache, use o UUID. O autocomplete inclui membros offline conhecidos.
+- `/f remover <nome>`: o lider remove um membro da propria familia, online ou offline; nao remove a si mesmo.
+- `/deserdar <nome>`: tambem funciona offline, usando os filhos ja registrados.
+- O plugin guarda o nome no login. Membros antigos sem nome conhecido aparecem como "Nome desconhecido" ate entrarem.
+- A staff e o console podem usar `/familiaadmin remover <familia> <nome>` com a permissao `mfml.admin`.
 - Remover da familia limpa a associacao e a lista de membros; nao apaga casamento ou genealogia.
   Deserdar tambem remove a relacao pai/filho correspondente, mantendo as outras relacoes existentes.
 - `/familiaadmin` (alias `/fadmin`), permissao `mfml.admin` (padrao OP): abre uma chest UI paginada.

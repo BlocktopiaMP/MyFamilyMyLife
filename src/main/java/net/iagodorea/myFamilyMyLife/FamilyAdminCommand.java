@@ -40,7 +40,12 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
             sender.sendMessage("§cSem permissao.");
             return true;
         }
-        if (args.length == 2 && args[0].equalsIgnoreCase("converter")) {
+        if (args.length == 3 && args[0].equalsIgnoreCase("remover")) {
+            String family = args[1];
+            OfflinePlayer target = OfflineMembers.resolve(data(), data().getFamilyMembers(family), args[2]);
+            if (target == null) sender.sendMessage("Membro nao encontrado nessa familia.");
+            else remove(sender, family, target.getUniqueId());
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("converter")) {
             try {
                 var backup = data().convertStorage(args[1]);
                 sender.sendMessage("§aArmazenamento ativo: " + data().getStorageType() + ". Backup: " + backup.getFileName());
@@ -51,7 +56,7 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
                 plugin.getLogger().warning("Conversao falhou: " + e.getClass().getSimpleName());
             }
         } else if (args.length != 0) {
-            sender.sendMessage("§e/familiaadmin [converter <yaml|mysql|mongodb>]");
+            sender.sendMessage("§e/familiaadmin [remover <familia> <nome> | converter <yaml|mysql|mongodb>]");
         } else if (sender instanceof Player player) {
             families(player, 0);
         } else sender.sendMessage("A interface requer um jogador. A conversao pode ser feita pelo console.");
@@ -81,9 +86,9 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
         for (int i = page * 45; i < Math.min(members.size(), (page + 1) * 45); i++) {
             UUID id = UUID.fromString(members.get(i));
             OfflinePlayer member = Bukkit.getOfflinePlayer(id);
-            menu.button(i % 45, Material.PLAYER_HEAD, "§e" + OfflineMembers.name(member),
+            menu.button(i % 45, Material.PLAYER_HEAD, "§e" + OfflineMembers.name(data(), member),
                     () -> memberActions(player, family, id),
-                    id.toString(), member.isOnline() ? "§aOnline" : "§7Offline",
+                    member.isOnline() ? "§aOnline" : "§7Offline",
                     id.toString().equals(data().getFamilyLeader(family)) ? "§6Lider" : "§7Membro");
         }
         menu.button(49, Material.BARRIER, "Voltar", () -> families(player, 0));
@@ -107,22 +112,16 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
 
     private void memberActions(Player player, String family, UUID id) {
         if (!stillMember(family, id)) { members(player, family, 0); return; }
-        Menu menu = new Menu(player, "Gerenciar membro");
-        menu.button(20, Material.BARRIER, "§cRemover membro", () -> confirm(player, "Remover membro", () -> {
-            if (stillMember(family, id)) {
-                if (id.toString().equals(data().getFamilyLeader(family))) {
-                    player.sendMessage("§cTransfira a lideranca antes de remover o lider.");
-                } else {
-                    data().deleteFamilyMember(id);
-                    audit(player, "removeu " + id + " da familia " + family);
-                }
-            }
+        String name = OfflineMembers.name(data(), Bukkit.getOfflinePlayer(id));
+        Menu menu = new Menu(player, name);
+        menu.button(20, Material.BARRIER, "§cRemover membro", () -> confirm(player, "Remover " + name, () -> {
+            remove(player, family, id);
             members(player, family, 0);
         }, () -> memberActions(player, family, id)));
         menu.button(24, Material.GOLDEN_HELMET, "§eTransferir lideranca", () -> confirm(player, "Transferir lideranca", () -> {
             if (stillMember(family, id)) {
                 data().setFamilyLeader(family, id);
-                audit(player, "transferiu lideranca de " + family + " para " + id);
+                audit(player, "transferiu lideranca de " + family + " para " + name);
             }
             members(player, family, 0);
         }, () -> memberActions(player, family, id)));
@@ -137,7 +136,21 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
         player.openInventory(menu.inventory);
     }
 
-    private void audit(Player player, String action) {
+    private void remove(CommandSender sender, String family, UUID id) {
+        if (!stillMember(family, id)) {
+            sender.sendMessage("Membro nao encontrado nessa familia.");
+            return;
+        }
+        if (id.toString().equals(data().getFamilyLeader(family))) {
+            sender.sendMessage("Transfira a lideranca antes de remover o lider.");
+            return;
+        }
+        String name = OfflineMembers.name(data(), Bukkit.getOfflinePlayer(id));
+        data().deleteFamilyMember(id);
+        audit(sender, "removeu " + name + " da familia " + family);
+    }
+
+    private void audit(CommandSender player, String action) {
         plugin.getLogger().info("[Moderacao] " + player.getName() + " " + action);
         player.sendMessage("§aAcao realizada.");
     }
@@ -174,8 +187,14 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
 
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (!sender.hasPermission("mfml.admin")) return List.of();
-        List<String> options = args.length == 1 ? List.of("converter") :
+        List<String> options = args.length == 1 ? List.of("converter", "remover") :
                 args.length == 2 && args[0].equalsIgnoreCase("converter") ? List.of("yaml", "mysql", "mongodb") : List.of();
+        if (args.length == 2 && args[0].equalsIgnoreCase("remover")) options = data().getFamilyNames();
+        if (args.length == 3 && args[0].equalsIgnoreCase("remover")) {
+            options = data().getFamilyMembers(args[1]).stream().filter(id -> !id.equals(data().getFamilyLeader(args[1])))
+                    .map(UUID::fromString).map(Bukkit::getOfflinePlayer).map(data()::knownName)
+                    .filter(Objects::nonNull).toList();
+        }
         String prefix = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
         return options.stream().filter(s -> s.startsWith(prefix)).toList();
     }

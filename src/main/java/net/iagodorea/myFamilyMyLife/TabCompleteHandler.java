@@ -37,7 +37,10 @@ public class TabCompleteHandler implements TabCompleter {
                   String family = plugin.getDataManager().getPlayerFamily(p.getUniqueId());
                   if (family != null && p.getUniqueId().toString().equals(plugin.getDataManager().getFamilyLeader(family))) {
                      for (String id : plugin.getDataManager().getFamilyMembers(family)) {
-                        if (!id.equals(p.getUniqueId().toString())) completions.add(OfflineMembers.name(Bukkit.getOfflinePlayer(UUID.fromString(id))));
+                        if (!id.equals(p.getUniqueId().toString())) {
+                           String name = plugin.getDataManager().knownName(Bukkit.getOfflinePlayer(UUID.fromString(id)));
+                           if (name != null) completions.add(name);
+                        };
                      }
                   }
                } else if (args[0].equalsIgnoreCase("listar")) {
@@ -98,8 +101,9 @@ public class TabCompleteHandler implements TabCompleter {
          } else if (command.getName().equalsIgnoreCase("deserdar") && args.length == 1) {
             for(String childUUID : this.plugin.getDataManager().getChildren(p.getUniqueId())) {
                org.bukkit.OfflinePlayer child = Bukkit.getOfflinePlayer(UUID.fromString(childUUID));
-               if (child != null) {
-                  completions.add(OfflineMembers.name(child));
+               String name = plugin.getDataManager().knownName(child);
+               if (name != null) {
+                  completions.add(name);
                }
             }
 

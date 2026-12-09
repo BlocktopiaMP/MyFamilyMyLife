@@ -8,7 +8,7 @@ authors:
 commands:
   familiaadmin:
     description: Gerenciar familias e converter armazenamento
-    usage: /familiaadmin [converter <yaml|mysql|mongodb>]
+    usage: /familiaadmin [remover <familia> <nome> | converter <yaml|mysql|mongodb>]
     permission: mfml.admin
     aliases: [fadmin]
   f:

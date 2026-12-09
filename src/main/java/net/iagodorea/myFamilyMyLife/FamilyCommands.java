@@ -254,17 +254,17 @@ public class FamilyCommands implements CommandExecutor {
             } else if (args[0].equalsIgnoreCase("remover")) {
                String family = this.plugin.getDataManager().getPlayerFamily(p.getUniqueId());
                if (args.length != 2) {
-                  p.sendMessage("§e/f remover <nome|uuid>");
+                  p.sendMessage("§e/f remover <nome>");
                } else if (family == null || !p.getUniqueId().toString().equals(this.plugin.getDataManager().getFamilyLeader(family))) {
                   p.sendMessage("§cSomente o lider pode remover membros.");
                } else {
-                  org.bukkit.OfflinePlayer target = OfflineMembers.resolve(this.plugin.getDataManager().getFamilyMembers(family), args[1]);
+                  org.bukkit.OfflinePlayer target = OfflineMembers.resolve(plugin.getDataManager(), this.plugin.getDataManager().getFamilyMembers(family), args[1]);
                   if (target == null) p.sendMessage("§cMembro nao encontrado nesta familia.");
                   else if (target.getUniqueId().equals(p.getUniqueId())) p.sendMessage("§cO lider nao pode remover a si mesmo.");
                   else {
                      this.plugin.getDataManager().deleteFamilyMember(target.getUniqueId());
-                     p.sendMessage("§aMembro removido: " + OfflineMembers.name(target));
-                     this.logAction(p.getName() + " removeu " + OfflineMembers.name(target) + " da familia " + family);
+                     p.sendMessage("§aMembro removido: " + OfflineMembers.name(plugin.getDataManager(), target));
+                     this.logAction(p.getName() + " removeu " + OfflineMembers.name(plugin.getDataManager(), target) + " da familia " + family);
                   }
                }
                return true;
@@ -291,7 +291,7 @@ public class FamilyCommands implements CommandExecutor {
                p.sendMessage(this.plugin.getMessageManager().get("family.help.create"));
                p.sendMessage(this.plugin.getMessageManager().get("family.help.list"));
                p.sendMessage(this.plugin.getMessageManager().get("family.help.add"));
-               p.sendMessage("§a/f remover <nome|uuid> §7- Remover membro, inclusive offline");
+               p.sendMessage("§a/f remover <nome> §7- Remover membro, inclusive offline");
                p.sendMessage(this.plugin.getMessageManager().get("family.help.disband"));
                return true;
             }
@@ -694,7 +694,7 @@ public class FamilyCommands implements CommandExecutor {
                   p.sendMessage(this.plugin.getMessageManager().get("family.deserdar.usage"));
                   return true;
                } else {
-                  org.bukkit.OfflinePlayer target = OfflineMembers.resolve(this.plugin.getDataManager().getChildren(p.getUniqueId()), args[0]);
+                  org.bukkit.OfflinePlayer target = OfflineMembers.resolve(plugin.getDataManager(), this.plugin.getDataManager().getChildren(p.getUniqueId()), args[0]);
                   if (target == null) {
                      this.logAction("  ✗ Erro: Player não encontrado");
                      p.sendMessage(this.plugin.getMessageManager().get("error.player-not-found"));
@@ -703,13 +703,13 @@ public class FamilyCommands implements CommandExecutor {
                      List<String> children = this.plugin.getDataManager().getChildren(p.getUniqueId());
                      if (!children.contains(target.getUniqueId().toString())) {
                         this.logAction("  ✗ Erro: Não é filho");
-                        p.sendMessage(this.plugin.getMessageManager().get("family.deserdar.not-child", "player", OfflineMembers.name(target)));
+                        p.sendMessage(this.plugin.getMessageManager().get("family.deserdar.not-child", "player", OfflineMembers.name(plugin.getDataManager(), target)));
                         return true;
                      } else {
                         this.plugin.getDataManager().removeChild(p.getUniqueId(), target.getUniqueId());
                         var10001 = p.getName();
-                        this.logAction("  ✓ Deserdação: " + var10001 + " deserdou " + OfflineMembers.name(target));
-                        Bukkit.broadcastMessage(this.plugin.getMessageManager().get("family.deserdar.broadcast", "parent", p.getName(), "child", OfflineMembers.name(target)));
+                        this.logAction("  ✓ Deserdação: " + var10001 + " deserdou " + OfflineMembers.name(plugin.getDataManager(), target));
+                        Bukkit.broadcastMessage(this.plugin.getMessageManager().get("family.deserdar.broadcast", "parent", p.getName(), "child", OfflineMembers.name(plugin.getDataManager(), target)));
                         return true;
                      }
                   }

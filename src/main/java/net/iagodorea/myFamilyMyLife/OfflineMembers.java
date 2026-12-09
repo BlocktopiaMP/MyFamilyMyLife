@@ -7,15 +7,19 @@ import java.util.*;
 public final class OfflineMembers {
     private OfflineMembers() { }
     /** Restrict resolution to stored members; never invent a UUID from an unknown name. */
-    public static OfflinePlayer resolve(Collection<String> ids, String input) {
+    public static OfflinePlayer resolve(DataManager data, Collection<String> ids, String input) {
+        OfflinePlayer match = null;
         for (String value : ids) {
             OfflinePlayer player = Bukkit.getOfflinePlayer(UUID.fromString(value));
-            if (value.equalsIgnoreCase(input) || (player.getName() != null && player.getName().equalsIgnoreCase(input)))
-                return player;
+            if (value.equalsIgnoreCase(input)) return player;
+            if (input.equalsIgnoreCase(data.knownName(player))) {
+                if (match != null) return null;
+                match = player;
+            }
         }
-        return null;
+        return match;
     }
-    public static String name(OfflinePlayer player) {
-        return player.getName() == null ? player.getUniqueId().toString() : player.getName();
+    public static String name(DataManager data, OfflinePlayer player) {
+        return Objects.requireNonNullElse(data.knownName(player), "Nome desconhecido");
     }
 }
