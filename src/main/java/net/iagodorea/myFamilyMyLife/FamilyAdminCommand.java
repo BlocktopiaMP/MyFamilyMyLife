@@ -19,19 +19,22 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
         final UUID viewer;
         final Map<Integer, Runnable> actions = new HashMap<>();
         final Inventory inventory;
-        Menu(Player player, String title) {
+        Menu(Player player) {
             viewer = player.getUniqueId();
-            inventory = Bukkit.createInventory(this, 54, title);
+            inventory = Bukkit.createInventory(this, 54, "Painel de familias");
         }
         public Inventory getInventory() { return inventory; }
         void button(int slot, Material material, String name, Runnable action, String... lore) {
+            item(slot, material, name, lore);
+            actions.put(slot, action);
+        }
+        void item(int slot, Material material, String name, String... lore) {
             ItemStack item = new ItemStack(material);
             ItemMeta meta = item.getItemMeta();
             meta.setDisplayName(name);
             meta.setLore(Arrays.asList(lore));
             item.setItemMeta(meta);
             inventory.setItem(slot, item);
-            actions.put(slot, action);
         }
     }
 
@@ -63,11 +66,31 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
         return true;
     }
 
+    private Menu page(Player player, String heading) {
+        Inventory current = player.getOpenInventory().getTopInventory();
+        Menu menu;
+        if (current.getHolder() instanceof Menu open && open.viewer.equals(player.getUniqueId())) {
+            menu = open;
+            menu.actions.clear();
+            menu.inventory.clear();
+        } else {
+            menu = new Menu(player);
+        }
+        menu.item(48, Material.PAPER, heading);
+        return menu;
+    }
+
+    private void show(Player player, Menu menu) {
+        if (player.getOpenInventory().getTopInventory().getHolder() != menu) {
+            player.openInventory(menu.inventory);
+        }
+    }
+
     private void families(Player player, int requestedPage) {
         List<String> names = data().getFamilyNames();
         names.sort(String.CASE_INSENSITIVE_ORDER);
         int page = Math.max(0, Math.min(requestedPage, Math.max(0, (names.size() - 1) / 45)));
-        Menu menu = new Menu(player, "Familias - " + (page + 1));
+        Menu menu = page(player, "Familias - " + (page + 1));
         for (int i = page * 45; i < Math.min(names.size(), (page + 1) * 45); i++) {
             String family = names.get(i);
             menu.button(i % 45, Material.CHEST, "§a" + family, () -> members(player, family, 0),
@@ -75,14 +98,14 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
         }
         if (page > 0) menu.button(45, Material.ARROW, "Anterior", () -> families(player, page - 1));
         if ((page + 1) * 45 < names.size()) menu.button(53, Material.ARROW, "Proxima", () -> families(player, page + 1));
-        player.openInventory(menu.inventory);
+        show(player, menu);
     }
 
     private void members(Player player, String family, int requestedPage) {
         if (!data().familyExists(family)) { families(player, 0); return; }
         List<String> members = data().getFamilyMembers(family);
         int page = Math.max(0, Math.min(requestedPage, Math.max(0, (members.size() - 1) / 45)));
-        Menu menu = new Menu(player, "Membros - " + (page + 1));
+        Menu menu = page(player, family + " - Membros - " + (page + 1));
         for (int i = page * 45; i < Math.min(members.size(), (page + 1) * 45); i++) {
             UUID id = UUID.fromString(members.get(i));
             OfflinePlayer member = Bukkit.getOfflinePlayer(id);
@@ -102,7 +125,7 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
                 }, () -> members(player, family, page)));
         if (page > 0) menu.button(45, Material.ARROW, "Anterior", () -> members(player, family, page - 1));
         if ((page + 1) * 45 < members.size()) menu.button(53, Material.ARROW, "Proxima", () -> members(player, family, page + 1));
-        player.openInventory(menu.inventory);
+        show(player, menu);
     }
 
     private boolean stillMember(String family, UUID id) {
@@ -113,7 +136,7 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
     private void memberActions(Player player, String family, UUID id) {
         if (!stillMember(family, id)) { members(player, family, 0); return; }
         String name = OfflineMembers.name(data(), Bukkit.getOfflinePlayer(id));
-        Menu menu = new Menu(player, name);
+        Menu menu = page(player, name);
         menu.button(20, Material.BARRIER, "§cRemover membro", () -> confirm(player, "Remover " + name, () -> {
             remove(player, family, id);
             members(player, family, 0);
@@ -126,14 +149,14 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
             members(player, family, 0);
         }, () -> memberActions(player, family, id)));
         menu.button(49, Material.ARROW, "Voltar", () -> members(player, family, 0));
-        player.openInventory(menu.inventory);
+        show(player, menu);
     }
 
     private void confirm(Player player, String action, Runnable yes, Runnable no) {
-        Menu menu = new Menu(player, "Confirmar acao");
+        Menu menu = page(player, "Confirmar acao");
         menu.button(20, Material.LIME_WOOL, "§aConfirmar: " + action, yes);
         menu.button(24, Material.RED_WOOL, "§cCancelar", no);
-        player.openInventory(menu.inventory);
+        show(player, menu);
     }
 
     private void remove(CommandSender sender, String family, UUID id) {
@@ -165,15 +188,16 @@ public final class FamilyAdminCommand implements CommandExecutor, TabCompleter, 
             return;
         }
         if (!event.isLeftClick() || event.getRawSlot() < 0 || event.getRawSlot() >= 54) return;
-        Runnable action = menu.actions.get(event.getRawSlot());
+        int slot = event.getRawSlot();
+        Runnable action = menu.actions.get(slot);
         if (action == null) return;
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!player.isOnline() || !player.hasPermission("mfml.admin")
-                    || player.getOpenInventory().getTopInventory() != menu.inventory) return;
-            menu.actions.clear(); // Consume once; queued duplicate clicks cannot repeat the action.
-            player.closeInventory();
+                    || player.getOpenInventory().getTopInventory().getHolder() != menu
+                    || menu.actions.get(slot) != action) return;
             try { action.run(); }
             catch (RuntimeException e) {
+                player.closeInventory();
                 player.sendMessage("§cNao foi possivel concluir a acao.");
                 plugin.getLogger().warning("Acao administrativa falhou: " + e.getClass().getSimpleName());
             }
